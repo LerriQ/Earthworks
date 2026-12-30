@@ -1,0 +1,4 @@
+author = "Earthworks";
+onLoadName = "Earthworks: Training Ground";
+onLoadMission = "Learn to dig trenches and build fortifications with your squad.";
+overviewText = "Learn to dig trenches and build fortifications with your squad.";

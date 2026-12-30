@@ -10,8 +10,6 @@
 
 ## Bugs and ideas
 
-This page is for bug reports and ideas.
-
 - **[Report a bug](../../issues/new?template=bug_report.yml)**, also if Earthworks clashes with another mod
 - **[Suggest something](../../issues/new?template=idea.yml)**
 - [See what others have reported](../../issues)
@@ -39,3 +37,17 @@ ACE3, Zeus Enhanced and LAMBS Danger are optional and work together with Earthwo
 ## Manual
 
 Controls, settings, Zeus, the Eden Editor, scripting for mission makers and the list of changes: **[MANUAL.md](MANUAL.md)**
+
+## The code
+
+The scripts and configuration files of the mod are here as open files, so that you can look things up, for example when another mod clashes with
+Earthworks. Models, textures, icons and animations are not included, so this is not a version you can play: get the mod
+[on the Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3866052380).
+
+| Folder | What is in it |
+|---|---|
+| [addons/main](addons/main) | The heart of it: build wheel, trenches, terrain, AI, Zeus and Eden Editor. The scripts are in [functions](addons/main/functions) |
+| [addons/trenches](addons/trenches), [addons/anims](addons/anims) | Configuration of the models and of the digging animation |
+| [addons/ace](addons/ace), [addons/eden](addons/eden) | Extras for ACE3 and the Eden Editor |
+| [addons/missions](addons/missions) | The training mission |
+| [addons/oldnames](addons/oldnames) | Keeps missions working that were made when the mod was called Dig In |

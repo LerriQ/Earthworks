@@ -1,0 +1,12 @@
+name = "Earthworks - Trenches, Tunnels & Field Fortifications";
+author = "LerriQ";
+picture = "logo_ca.paa";
+logo = "logo_ca.paa";
+logoOver = "logo_ca.paa";
+logoSmall = "logo_small_ca.paa";
+tooltip = "Earthworks";
+tooltipOwned = "Earthworks 3.4";
+overview = "Version 3.4. Build wheel for engineers, sandbags, HESCO, gun nests, FOBs with supplies, trenches, tunnels and hideouts that are really dug into the ground.";
+hideName = 0;
+hidePicture = 0;
+dlcColor[] = {0.62, 0.34, 0.05, 1};
