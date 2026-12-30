@@ -51,3 +51,9 @@ Earthworks. Models, textures, icons and animations are not included, so this is 
 | [addons/ace](addons/ace), [addons/eden](addons/eden) | Extras for ACE3 and the Eden Editor |
 | [addons/missions](addons/missions) | The training mission |
 | [addons/oldnames](addons/oldnames) | Keeps missions working that were made when the mod was called Dig In |
+
+## Licence
+
+The code is under the [Arma Public License Share Alike (APL-SA)](https://www.bohemia.net/community/licenses/arma-public-license-share-alike):
+you may use, change and share it for Arma, not for money, with credit to LerriQ, and changed versions stay under the same licence.
+Models, textures and pictures are not covered, so please ask first. The details are in [LICENSE.md](LICENSE.md).
