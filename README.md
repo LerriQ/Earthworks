@@ -49,6 +49,7 @@ Earthworks. Models, textures, icons and animations are not included, so this is 
 | [addons/main](addons/main) | The heart of it: build wheel, trenches, terrain, AI, Zeus and Eden Editor. The scripts are in [functions](addons/main/functions) |
 | [addons/trenches](addons/trenches), [addons/anims](addons/anims) | Configuration of the models and of the digging animation |
 | [addons/ace](addons/ace), [addons/eden](addons/eden) | Extras for ACE3 and the Eden Editor |
+| [addons/antistasi](addons/antistasi) | Saves buildings with Antistasi campaigns, only loaded together with Antistasi |
 | [addons/missions](addons/missions) | The training mission |
 | [addons/oldnames](addons/oldnames) | Keeps missions working that were made when the mod was called Dig In |
 

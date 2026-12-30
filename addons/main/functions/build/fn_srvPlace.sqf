@@ -23,7 +23,7 @@ if (_trench) then {
 };
 
 private _reason = if (_pre) then { "" } else { [_def, _pos, _side] call earthworks_fnc_checkRules };
-if (_reason == "" && _trench) then {
+if (_reason == "" && _trench && {isNil "earthworks_saveBusy"}) then {        // (from a save: it has fitted before)
     _reason = [_def get "piece", _pos, _dir, _up, _ends, _def get "maxSlope", [], _joins] call earthworks_fnc_trenchCheck;
 };
 

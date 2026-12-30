@@ -5,7 +5,7 @@
         private _layout = _root getVariable ["earthworks_layout", []];
         private _parts = _root getVariable ["earthworks_parts", []];
         private _gone = false;
-        if (_layout isNotEqualTo [] && {_root getVariable ["earthworks_built", false]}) then {
+        if (_layout isNotEqualTo [] && {_root getVariable ["earthworks_built", false]} && {isNil { _root getVariable "earthworks_saveWait" }}) then {        // (its gun comes in a moment, see earthworks_fnc_saveGuns)
             private _solid = _layout select { (_x#6) == 0 && {(_x#1) != "CBA_BuildingPos"} };        // (invisible, never destroyed)
             if (_solid isEqualTo []) then { _solid = _layout };
             if ((_root getVariable "earthworks_def") == "FobRadio") then { _solid = [_layout#0] };

@@ -6,7 +6,7 @@ class CfgPatches
         author = "Earthworks";
         #include "eden_units.hpp"
         weapons[] = {};
-        requiredVersion = 2.18; version = "3.4"; versionStr = "3.4"; versionAr[] = {3, 4, 0};
+        requiredVersion = 2.18; version = "3.5"; versionStr = "3.5"; versionAr[] = {3, 5, 0};
         requiredAddons[] = {"earthworks_trenches", "earthworks_anims", "A3_Structures_F_Heli_Ind_Cargo", "cba_main", "cba_xeh", "cba_settings", "cba_keybinding"};
     };
 };

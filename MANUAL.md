@@ -194,7 +194,7 @@ compared with the role shown in the lobby and with the type of soldier; a part o
 help to dig what somebody else has placed.
 
 **Rules, FOB, Visuals** - placement reach, build speed, engineer bonus, refunds, AI builders, protection against shells, FOB
-radius and spacing, truck load, the radius without grass (0 = none is cut), grass on dug ground and whether that ground is blended into the terrain.
+radius and spacing, truck load, saving in Antistasi campaigns, the radius without grass (0 = none is cut), grass on dug ground and whether that ground is blended into the terrain.
 
 **Unfinished work** - three switches for a cleaner screen: the yellow outlines, the name and progress that float above it, and the progress bar
 while digging. Everybody decides that alone, unless the server sets it for all.
@@ -211,6 +211,19 @@ In `cba_settings.sqf` the most important ones are called:
     force force earthworks_set_outline = false;               // no outlines, for all players
     force force earthworks_set_label = false;                 // no name and progress above unfinished work
     force force earthworks_set_bar = false;                   // no progress bar while digging
+
+## Antistasi campaigns
+
+Everything that is built or begun is saved whenever Antistasi saves the campaign, and is there again when it is loaded: trenches, tunnels, hideouts,
+nets, sandbags, emplacements, FOBs with their supplies, also what is only half dug. It works with **Antistasi Ultimate** and with the **community
+version**, on dedicated servers and when you host yourself. A copied campaign takes its buildings along.
+
+- Nothing has to be set up. The switch is **Rules > Save buildings in Antistasi campaigns** in the addon options.
+- What was built before version 3.5 is not in older saves. Play on, build, and let Antistasi save once.
+- Guns in our emplacements come back a few seconds after everything else, with full ammunition.
+- Ultimate keeps the buildings inside its campaign. The community version cannot do that, so Earthworks keeps a small save of its own beside it. An
+  exported campaign does not contain them there.
+- This part is a file of its own (`earthworks_antistasi.pbo`). The game only loads it together with Antistasi.
 
 ## Good to know
 
@@ -316,6 +329,11 @@ places for tripod weapons stay free.
   `earthworks_trench_*` objects): corners and junctions now form by themselves at the nodes.
 - Trench sections are placed with `earthworks_srvRun`; positions come from `earthworks_fnc_trenchPlan`.
 - The setting `earthworks_set_grass` no longer exists.
+
+### New in version 3.5
+
+- **Antistasi:** what you build is saved together with the campaign and is there again after the server restarts, in **Antistasi Ultimate** and in
+  the **community version**. See "Antistasi campaigns" above. Other missions work as before.
 
 ### New in version 3.4
 
