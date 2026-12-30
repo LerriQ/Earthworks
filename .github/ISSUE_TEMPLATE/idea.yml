@@ -1,0 +1,16 @@
+name: Suggest something
+description: An idea for something new, or for making something better
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      placeholder: It would be great if ...
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: What would you use it for?
+      description: For example the kind of mission you play or build. Often there is more than one way to get there.

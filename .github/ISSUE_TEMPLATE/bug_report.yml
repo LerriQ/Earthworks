@@ -1,0 +1,53 @@
+name: Report a bug
+description: Something does not work, looks wrong, or clashes with another mod
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead? You can drag pictures into this box.
+      placeholder: I dug a trench next to a road and ...
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where did it happen?
+      options:
+        - Singleplayer
+        - Multiplayer, hosted by a player
+        - Multiplayer, dedicated server
+        - Eden Editor
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version of Earthworks
+      description: It is shown when you point at the Earthworks logo in the main menu of the game.
+      placeholder: "3.4"
+    validations:
+      required: true
+  - type: input
+    id: map
+    attributes:
+      label: Map
+      placeholder: Altis
+    validations:
+      required: true
+  - type: textarea
+    id: mods
+    attributes:
+      label: Other mods you had loaded
+      description: Does it also happen with only CBA_A3 and Earthworks? That helps a lot.
+      placeholder: ACE3, LAMBS Danger, ...
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Log file (optional)
+      description: |
+        The newest .rpt file from %LOCALAPPDATA%\Arma 3. Drag it into this box, zipped if it is large.
+        Everybody can read it here. It contains the names of your folders and mods, so look through it first.
