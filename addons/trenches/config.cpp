@@ -42,18 +42,19 @@ class CfgVehicles
 		destrType="DestructNo";
 		cost=0;
 	};
-	class earthworks_tile_s0: earthworks_model_base{model="\z\earthworks\addons\trenches\models\tile_s0.p3d";};
-	class earthworks_tile_t0: earthworks_model_base{model="\z\earthworks\addons\trenches\models\tile_t0.p3d";};
-	class earthworks_tile_s1: earthworks_model_base{model="\z\earthworks\addons\trenches\models\tile_s1.p3d";};
-	class earthworks_tile_t1: earthworks_model_base{model="\z\earthworks\addons\trenches\models\tile_t1.p3d";};
-	class earthworks_tile_s2: earthworks_model_base{model="\z\earthworks\addons\trenches\models\tile_s2.p3d";};
-	class earthworks_tile_t2: earthworks_model_base{model="\z\earthworks\addons\trenches\models\tile_t2.p3d";};
-	class earthworks_tile_s3: earthworks_model_base{model="\z\earthworks\addons\trenches\models\tile_s3.p3d";};
-	class earthworks_tile_t3: earthworks_model_base{model="\z\earthworks\addons\trenches\models\tile_t3.p3d";};
-	class earthworks_tile_s4: earthworks_model_base{model="\z\earthworks\addons\trenches\models\tile_s4.p3d";};
-	class earthworks_tile_t4: earthworks_model_base{model="\z\earthworks\addons\trenches\models\tile_t4.p3d";};
-	class earthworks_tile_s5: earthworks_model_base{model="\z\earthworks\addons\trenches\models\tile_s5.p3d";};
-	class earthworks_tile_t5: earthworks_model_base{model="\z\earthworks\addons\trenches\models\tile_t5.p3d";};
+	class earthworks_tile_base: earthworks_model_base{shadow=0;};
+	class earthworks_tile_s0: earthworks_tile_base{model="\z\earthworks\addons\trenches\models\tile_s0.p3d";};
+	class earthworks_tile_t0: earthworks_tile_base{model="\z\earthworks\addons\trenches\models\tile_t0.p3d";};
+	class earthworks_tile_s1: earthworks_tile_base{model="\z\earthworks\addons\trenches\models\tile_s1.p3d";};
+	class earthworks_tile_t1: earthworks_tile_base{model="\z\earthworks\addons\trenches\models\tile_t1.p3d";};
+	class earthworks_tile_s2: earthworks_tile_base{model="\z\earthworks\addons\trenches\models\tile_s2.p3d";};
+	class earthworks_tile_t2: earthworks_tile_base{model="\z\earthworks\addons\trenches\models\tile_t2.p3d";};
+	class earthworks_tile_s3: earthworks_tile_base{model="\z\earthworks\addons\trenches\models\tile_s3.p3d";};
+	class earthworks_tile_t3: earthworks_tile_base{model="\z\earthworks\addons\trenches\models\tile_t3.p3d";};
+	class earthworks_tile_s4: earthworks_tile_base{model="\z\earthworks\addons\trenches\models\tile_s4.p3d";};
+	class earthworks_tile_t4: earthworks_tile_base{model="\z\earthworks\addons\trenches\models\tile_t4.p3d";};
+	class earthworks_tile_s5: earthworks_tile_base{model="\z\earthworks\addons\trenches\models\tile_s5.p3d";};
+	class earthworks_tile_t5: earthworks_tile_base{model="\z\earthworks\addons\trenches\models\tile_t5.p3d";};
 	class earthworks_trench_base: earthworks_model_base
 	{
 		hiddenSelections[]={"camo","soil"};

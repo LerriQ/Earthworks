@@ -9,6 +9,8 @@ if (isNil "earthworks_sites") then { earthworks_sites = [] };     // every bluep
 if (isNil "earthworks_nodes") then { earthworks_nodes = [] };     // points where trench sections meet, see earthworks_fnc_nodeCreate
 if (isNil "earthworks_signs") then { earthworks_signs = [] };     // Deployment Points (functions\deploy)
 
+earthworks_tileShapes = call earthworks_fnc_tileShapes;
+
 // server only
 earthworks_verts = createHashMap;        // [ix, iy] -> [original height, id -> [target, stage]]
 earthworks_dug = createHashMap;          // id -> [object, corridors, vertices, stage, rooms]

@@ -8,8 +8,7 @@ _entry params ["_i", "_class", "_wp", "_fwd", "_up"];
 private _o = createVehicle [_class, ASLToAGL _wp, [], 0, "CAN_COLLIDE"];
 _o allowDamage false;
 [{ if (!isNull _this) then { _this allowDamage true } }, _o, 1.5] call CBA_fnc_waitAndExecute;
-_o setVectorDirAndUp [_fwd, _up];
-_o setPosWorld _wp;
+[_o, _wp, _fwd, _up] call earthworks_fnc_putDown;
 if (_o isKindOf "StaticWeapon") then { [_o] call earthworks_fnc_anchor };
 private _cfg = configOf _o;
 // loose props would topple over or be pushed around; buildings, weapons and depots stay simulated

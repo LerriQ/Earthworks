@@ -3,7 +3,7 @@
  * Works out which ground tiles are needed to restore the surface of one terrain cell
  * around the dug corridors. Tiles follow the engine's own two triangles per cell.
  * Params: [ix, iy, corridors near the cell]
- * Returns: [[h00, h10, h01, h11], [[tri 0/1, half 0/1, level, x, y], ...]]
+ * Returns: [[h00, h10, h01, h11], [[shape, half, level, x, y], ...]], see earthworks_fnc_mergeTiles
  */
 params ["_ix", "_iy", "_corridors"];
 private _c = earthworks_cellSize;
@@ -18,13 +18,18 @@ private _x0 = _ix * _c; private _y0 = _iy * _c;
 
 // _todo entries: [isTriangle, half, level, centreX, centreY, size]
 private _todo = [];
-if (_hs#0#1 || _hs#1#1 || _hs#2#1) then { _todo pushBack [1, 0, 0, _x0 + _c / 2, _y0 + _c / 2, _c] };
-if (_hs#3#1 || _hs#1#1 || _hs#2#1) then { _todo pushBack [1, 1, 0, _x0 + _c / 2, _y0 + _c / 2, _c] };
+private _lower = _hs#0#1 || _hs#1#1 || _hs#2#1; private _upper = _hs#3#1 || _hs#1#1 || _hs#2#1;
+if (_lower && _upper && {abs ((_hs#0#0) + (_hs#3#0) - (_hs#1#0) - (_hs#2#0)) <= 0.04}) then {
+    _todo pushBack [0, 2, 0, _x0 + _c / 2, _y0 + _c / 2, _c];       // as good as flat: no diagonal
+} else {
+    if (_lower) then { _todo pushBack [1, 0, 0, _x0 + _c / 2, _y0 + _c / 2, _c] };
+    if (_upper) then { _todo pushBack [1, 1, 0, _x0 + _c / 2, _y0 + _c / 2, _c] };
+};
 
 while {_todo isNotEqualTo []} do {
     (_todo deleteAt (count _todo - 1)) params ["_tri", "_half", "_lvl", "_mx", "_my", "_s"];
     private _r = _s * 0.5;
-    private _sg = [1, -1] select _half;
+    private _sg = [1, -1, 1] select _half;
     private _dc = [_mx, _my, _corridors] call earthworks_fnc_corridorDist;
     private _state = 0;         // 0 split, 1 place, 2 skip
     if (_dc - _r * 1.4143 > _core) then {
@@ -57,4 +62,5 @@ while {_todo isNotEqualTo []} do {
         { _todo pushBack [0, _half, _n, _mx + _q * (_x#0), _my + _q * (_x#1), _t] } forEach [[-1, -1], [1, -1], [-1, 1], [1, 1]];
     };
 };
-[_hs apply { _x#0 }, _tiles]
+_hs = _hs apply { _x#0 };
+[_hs, [_tiles, _hs] call earthworks_fnc_mergeTiles]

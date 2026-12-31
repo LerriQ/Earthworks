@@ -19,8 +19,7 @@ if (_new) then {
 _o setVariable ["earthworks_piece", _name];
 _o allowDamage false;
 if (_new) then { _o addEventHandler ["Deleted", { [_this#0, 0] call earthworks_fnc_digPiece; [_this#0, false] call earthworks_fnc_clearGround; [_this#0, false] call earthworks_fnc_pieceProps }] };      // e.g. removed by Zeus: close the hole
-_o setVectorDirAndUp [([_dir, _up] call earthworks_fnc_basis)#1, _up];
-_o setPosWorld _pos;
+[_o, _pos, ([_dir, _up] call earthworks_fnc_basis)#1, _up] call earthworks_fnc_putDown;
 private _ground = surfaceTexture [_pos#0, _pos#1];
 _o setObjectTextureGlobal [0, _ground];
 _o setObjectTextureGlobal [1, [_pos] call earthworks_fnc_soilTexture];

@@ -33,8 +33,7 @@ if (_new isEqualTo _key && {_objs findIf { isNull _x } < 0}) exitWith {};
 _objs = _want apply {
     private _o = createVehicle [_x, ASLToAGL (_pose#0), [], 0, "CAN_COLLIDE"];
     _o allowDamage false;
-    _o setVectorDirAndUp [([_pose#1, _pose#2] call earthworks_fnc_basis)#1, _pose#2];
-    _o setPosWorld (_pose#0);
+    [_o, _pose#0, ([_pose#1, _pose#2] call earthworks_fnc_basis)#1, _pose#2] call earthworks_fnc_putDown;
     if ("_net_" in _x) then { _o setObjectTextureGlobal [0, [_pose#0] call earthworks_fnc_upColour] };
     _o
 };

@@ -42,14 +42,16 @@ if (_cell isNotEqualTo []) then {
                 private _seed = (_mx * 13.1 + _my * 170.11 + _tri * 7 + _half * 3) mod 100000; private _nr = 0;
                 // always the same numbers at the same place, without a pattern
                 private _chance = { _nr = _nr + 1; abs ((sin (_seed * 57.29 + _nr * 7919.17)) * 43758.5453) mod 1 };
-                private _n = _s * _s * ([1, 0.5] select _tri) * earthworks_plantPer;
+                private _fields = earthworks_tileFields#_tri; private _org = _fields#0;
+                private _n = _s * _s * (if (_tri == 1) then { 0.5 } else { count _fields }) * earthworks_plantPer;
                 _n = floor (_n + call _chance);     // the fraction is decided by the place
                 private _at = getPosWorld _y; private _up = vectorUp _y;
-                private _sg = [1, -1] select _half;
+                private _sg = [1, -1, 1] select _half;
                 for "_i" from 1 to _n do {
                     private _u = call _chance; private _v = call _chance;
                     if (_tri == 1 && {_u + _v > 1}) then { _u = 1 - _u; _v = 1 - _v };
                     private _dx = _sg * (_u - 0.5) * _s; private _dy = _sg * (_v - 0.5) * _s;
+                    if (_tri > 1) then { private _f = _fields select floor ((count _fields) * call _chance); _dx = _dx + _s * (_f#0 - _org#0); _dy = _dy + _s * (_f#1 - _org#1) };
                     private _r = call _chance; private _h = 360 * call _chance; private _grow = call _chance;
                     private _k = _kinds findIf { _r = _r - (_x#1); _r <= 0 };       // (what is left over stays bare, as in the game)
                     if (_k >= 0 && {([_mx + _dx, _my + _dy, _near] call earthworks_fnc_corridorDist) > 1.75}) then {

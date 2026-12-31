@@ -334,6 +334,11 @@ places for tripod weapons stay free.
 
 - **Antistasi:** what you build is saved together with the campaign and is there again after the server restarts, in **Antistasi Ultimate** and in
   the **community version**. See "Antistasi campaigns" above. Other missions work as before.
+- 3.5.1: **higher frame rate near trenches:** the ground around them consists of about half as many pieces (on Livonia a third), and they are the most
+  expensive part of a trench system. In a very large test scene (141 sections) the picture rate rose by 17 to 45 percent. It looks the same.
+- 3.5.1: **real shadows:** open trenches, covered trenches and foxholes throw shadows now. Until now only hideouts, tunnels and sandbags did.
+- 3.5.1: **leaner models:** 46 percent fewer points, rounder posts and logs, and a middle level of detail for hideouts.
+- 3.5.1: **slopes:** single trench sections, walls and pieces of ground on a slope could let shots through at their upper end.
 
 ### New in version 3.4
 
