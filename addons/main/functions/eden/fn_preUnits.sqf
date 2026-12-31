@@ -34,3 +34,4 @@ private _in = {         // params: position ASL. In a corridor (1), below ground
 {
     if (local _x && {isNull attachedTo _x} && {((getPosASL _x) call _in) > 0}) then { [_x] call earthworks_fnc_anchor };
 } forEach (entities [["StaticWeapon"], [], true, false]);
+call earthworks_fnc_preVehicles;

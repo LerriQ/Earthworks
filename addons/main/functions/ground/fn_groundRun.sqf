@@ -53,7 +53,7 @@ private _stop = _now + 0.003;
     private _name = [_e] call earthworks_fnc_groundName;
     if (_step == 1) then {
         _e set [2, true];
-        { _x params ["_o", "_mat"]; if (!isNull _o) then { _o setObjectMaterial [0, _mat]; _o setObjectTexture [0, _name] } } forEach (_e#1);
+        { _x params ["_o", "_mat"]; if (!isNull _o) then { _o setObjectMaterial [0, _mat]; _o setObjectTexture [0, _name]; if (earthworks_heatOn) then { earthworks_heatTodo pushBack _o } } } forEach (_e#1);
     } else {
         deleteVehicle _help;
         // a model from the server: its first texture may have arrived after ours
@@ -122,7 +122,7 @@ while { earthworks_groundTodo isNotEqualTo [] && {_wait < 12} } do {
     private _name = [_e] call earthworks_fnc_groundName;
     if (_e param [8, 0] >= 3) then {
         // the helper was not drawn three times: the tiles show the picture themselves as soon as somebody looks at them
-        { _x params ["_o", "_mat"]; if (!isNull _o) then { _o setObjectMaterial [0, _mat]; _o setObjectTexture [0, _name] } } forEach (_e#1);
+        { _x params ["_o", "_mat"]; if (!isNull _o) then { _o setObjectMaterial [0, _mat]; _o setObjectTexture [0, _name]; if (earthworks_heatOn) then { earthworks_heatTodo pushBack _o } } } forEach (_e#1);
         earthworks_groundBusy pushBack [_key, objNull, 1e10, 0, _e#0];
     } else {
         private _help = createSimpleObject ["earthworks_tile_s5", _p, true];

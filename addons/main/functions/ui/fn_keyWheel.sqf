@@ -3,7 +3,10 @@ if (!isNull curatorCamera || dialog) exitWith { false };
 if (earthworks_placing) exitWith { call earthworks_fnc_placeEnd; true };
 if (vehicle player != player) exitWith { false };
 if !([player] call earthworks_fnc_canUseWheel) exitWith {
-    [["Your role cannot use the build wheel. You can still help to dig", "You cannot build right now"] select ([player] call earthworks_fnc_canBuild), true] call earthworks_fnc_notify;
+    private _why = if ([player] call earthworks_fnc_canBuild) then { "You cannot build right now" } else {
+        ["Your role cannot use the build wheel. You can still help to dig", "Building is switched off in this mission"] select (earthworks_set_role == 3)
+    };
+    [_why, true] call earthworks_fnc_notify;
     true
 };
 call earthworks_fnc_openWheel;

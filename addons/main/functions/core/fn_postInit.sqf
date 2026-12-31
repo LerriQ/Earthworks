@@ -38,6 +38,7 @@ if (isClass (configFile >> "CfgDigIn")) then {        // its name before version
     ["unit", { params ["_new"]; [_new] call earthworks_fnc_addActions }] call CBA_fnc_addPlayerEventHandler;
     [{ call earthworks_fnc_siteVisuals }, 0.05] call CBA_fnc_addPerFrameHandler;
     [{ call earthworks_fnc_groundRun }, 0] call CBA_fnc_addPerFrameHandler;
+    [{ call earthworks_fnc_heat }, 0] call CBA_fnc_addPerFrameHandler;
     earthworks_fallenZ = 0;
     [{ call earthworks_fnc_fallen }, 0] call CBA_fnc_addPerFrameHandler;
     [{ call earthworks_fnc_scan }, 0.25] call CBA_fnc_addPerFrameHandler;

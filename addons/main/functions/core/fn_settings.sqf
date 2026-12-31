@@ -5,8 +5,8 @@ private _add = {
 };
 ["earthworks_set_simple", "CHECKBOX", "Simple building: everything, anywhere", "On: no FOB radio, no HAB, no supplies and no limits. Every structure can be built anywhere, free of charge.", "Building system", false] call _add;
 ["earthworks_set_infinite", "CHECKBOX", "Unlimited supplies in FOBs", "On: FOBs never run out and supply trucks are not needed. Structures still need a FOB radio nearby, and the limits per FOB still count.", "Building system", false] call _add;
-["earthworks_set_role", "LIST", "Who can use the build wheel", "Everybody can always help to dig and build. The settings below add more roles to this choice.", "Who can build",
-    [[0, 1, 2], ["Engineers", "Engineers and squad leaders", "Everybody"], 0]] call _add;
+["earthworks_set_role", "LIST", "Who can use the build wheel", "Everybody can always help to dig and build. The settings below add more roles to this choice. 'Nobody' switches the wheel off for all players, whatever is chosen below: for missions with ready-made trenches.", "Who can build",
+    [[0, 1, 2, 3], ["Engineers", "Engineers and squad leaders", "Everybody", "Nobody"], 0]] call _add;
 ["earthworks_set_roleMedic", "CHECKBOX", "Medics too", "Medics can use the build wheel.", "Who can build", false] call _add;
 ["earthworks_set_roleExplosive", "CHECKBOX", "Explosive specialists too", "Explosive specialists can use the build wheel.", "Who can build", false] call _add;
 ["earthworks_set_roleNames", "EDITBOX", "More roles", "Names of other roles that can use the build wheel, separated by commas. Example: Autorifleman, Team Leader, Rifleman (AT). It compares them with the role in the lobby and with the soldier's type; a part of the name is enough.", "Who can build", "", 1, {

@@ -188,7 +188,8 @@ Options > Game > Configure Addons > **Earthworks**. In multiplayer the server's 
 
 With simple building the FOB radio is not in the wheel; a HAB can still be built if you want a respawn point.
 
-**Who can build** - "Engineers", "Engineers and squad leaders" or "Everybody". On top of that you can tick "Medics too" and
+**Who can build** - "Engineers", "Engineers and squad leaders", "Everybody" or "Nobody" (for missions with ready-made trenches: the wheel is
+switched off, whatever is ticked below; single units can still get it back with `earthworks_canBuild`). On top of that you can tick "Medics too" and
 "Explosive specialists too", or write any other role into "More roles", for example `Autorifleman, Team Leader`. It is
 compared with the role shown in the lobby and with the type of soldier; a part of the name is enough. Everybody can always
 help to dig what somebody else has placed.
@@ -203,7 +204,7 @@ In `cba_settings.sqf` the most important ones are called:
 
     force earthworks_set_simple = true;                       // build everything anywhere
     force earthworks_set_infinite = true;                     // FOBs with unlimited supplies
-    force earthworks_set_role = 0;                            // 0 engineers, 1 and squad leaders, 2 everybody
+    force earthworks_set_role = 0;                            // 0 engineers, 1 and squad leaders, 2 everybody, 3 nobody
     force earthworks_set_roleMedic = true;
     force earthworks_set_roleExplosive = true;
     force earthworks_set_roleNames = "Autorifleman, Team Leader";
@@ -352,6 +353,10 @@ places for tripod weapons stay free.
 - 3.5.2: **AI on the roof of a hideout:** squads that came from behind it often walked about on top instead of going in.
 - 3.5.2: **Man the Trenches** sends every third man into the tunnels and hideouts of the trench system. New choice in the window: trenches only,
   tunnels as well, tunnels only.
+- 3.5.3: **vehicles in pits:** vehicles and crates that were placed on dug ground in the editor are set down on the floor, clear of the walls. Until
+  now some of them were thrown out of their pit or wrecked when the scenario started.
+- 3.5.3: **thermal sights:** dug ground no longer glows by day. It looks as cool as the ground around it.
+- 3.5.3: **nobody can build:** new choice for "Who can use the build wheel".
 
 ### New in version 3.4
 

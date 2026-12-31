@@ -5,6 +5,7 @@
 params ["_unit"];
 private _own = _unit getVariable "earthworks_canBuild";
 if (!isNil "_own") exitWith { _own };
+if (earthworks_set_role == 3) exitWith { false };
 if (earthworks_set_role == 2 || {earthworks_set_role == 1 && {leader _unit == _unit}} || {[_unit] call earthworks_fnc_isEngineer}) exitWith { true };
 if (earthworks_set_roleMedic && {_unit getUnitTrait "medic" || {(_unit getVariable ["ace_medical_medicClass", 0]) in [1, 2]}}) exitWith { true };
 if (earthworks_set_roleExplosive && {_unit getUnitTrait "explosiveSpecialist" || {_unit getVariable ["ACE_isEOD", false]}}) exitWith { true };

@@ -10,6 +10,12 @@ uiNamespace setVariable ["earthworks_groundOpen", []];
 earthworks_groundAll = createHashMap;    // key -> [display, [[object, material], ...], painted?, centre x, centre y, size, heading, pixels]
 earthworks_groundTodo = [];              // [distance, key] waiting to be painted
 earthworks_groundNew = [];               // models that were just created: [object, time]
+earthworks_heatOn = false;               // somebody looks through a thermal sight, see earthworks_fnc_heat
+earthworks_heatNext = 0;
+earthworks_heatModels = [];              // all trench models
+earthworks_heatWas = [];                 // [object, selection, texture it had]
+earthworks_heatTodo = [];                // objects that just got a new texture
+earthworks_heatKeys = [];                // cells still to be looked at
 earthworks_groundBusy = [];              // [key, helper object, next time, step, display]
 if (isNil "earthworks_groundShare") then { earthworks_groundShare = 0.35 };            // how much of the satellite map: near by the terrain shows only the ground textures, from 60 m only the map
 earthworks_groundPool = createHashMap;   // pixels -> displays that can be used again

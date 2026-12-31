@@ -29,7 +29,7 @@ while { earthworks_groundLostKeys isNotEqualTo [] && {diag_tickTime < _stop} } d
     private _d = findDisplay (_e#0);
     if (isNull _d) then {
         // nobody looks at it at the moment: the plain ground texture until it is painted in the usual way
-        { _x params ["_o"]; if (!isNull _o) then { (getPosWorld _o) params ["_px", "_py"]; _o setObjectMaterial [0, "z\earthworks\addons\trenches\data\ground.rvmat"]; _o setObjectTexture [0, surfaceTexture [_px, _py]] } } forEach (_e#1);
+        { _x params ["_o"]; if (!isNull _o) then { (getPosWorld _o) params ["_px", "_py"]; _o setObjectMaterial [0, "z\earthworks\addons\trenches\data\ground.rvmat"]; _o setObjectTexture [0, surfaceTexture [_px, _py]]; if (earthworks_heatOn) then { earthworks_heatTodo pushBack _o } } } forEach (_e#1);
         earthworks_groundTodo pushBack [0, _key]; earthworks_groundSort = true;
     } else {
         { ctrlDelete _x } forEach allControls _d;

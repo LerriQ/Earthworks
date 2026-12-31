@@ -39,6 +39,7 @@ publicVariable "earthworks_nodes";
 publicVariable "earthworks_sites";
 { if ((_x#3) != "") then { diag_log text format ["[Earthworks] editor: %1 at %2 was not built: %3", (_list#_forEachIndex)#0, mapGridPosition [(_list#_forEachIndex)#1, (_list#_forEachIndex)#2, 0], _x#3] } } forEach earthworks_preHave;
 private _built = { !isNull (_x#2) } count earthworks_preHave;
+earthworks_preLeft = []; { if (isNull (_x#2)) then { (_list#_forEachIndex) params ["", "_px", "_py"]; earthworks_preLeft pushBack [_px, _py] } } forEach earthworks_preHave;       // for earthworks_fnc_preVehicles
 earthworks_preHave = [];
 // layouts that never were unpacked in the editor (undone there, or placed by a script)
 {

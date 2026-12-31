@@ -15,3 +15,4 @@ if (isNil "_have") then {
     (_have#1) pushBack [_o, _mat];
     if (_have#2) then { _o setObjectMaterial [0, _mat]; _o setObjectTexture [0, [_have] call earthworks_fnc_groundName] };
 };
+if (earthworks_heatOn) then { earthworks_heatTodo pushBack _o };
