@@ -357,6 +357,8 @@ places for tripod weapons stay free.
   now some of them were thrown out of their pit or wrecked when the scenario started.
 - 3.5.3: **thermal sights:** dug ground no longer glows by day. It looks as cool as the ground around it.
 - 3.5.3: **nobody can build:** new choice for "Who can use the build wheel".
+- 3.5.4: **grass that stops bullets:** on Sahrani and Rahmadi (CUP Terrains) the grass beside trenches stopped bullets and hid the enemy from soldiers
+  in the trench. It is made of other plants there now, and plants that stop bullets are never used on any map.
 
 ### New in version 3.4
 
