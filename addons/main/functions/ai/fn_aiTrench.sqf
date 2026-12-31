@@ -45,6 +45,7 @@ if (_t > earthworks_aiNext) then {
     } forEach earthworks_aiHeld;
     earthworks_aiHeld = earthworks_aiHeld - [objNull];
     { if !(_x in earthworks_aiNear) then { [_x] call earthworks_fnc_aiPostWalk } } forEach _posted;
+    { [_x] call earthworks_fnc_aiGarrison } forEach _mine;
     { if (!(_x getVariable ["earthworks_aiHold", false]) && {isNull (_x getVariable ["bis_fnc_moduleRemoteControl_owner", objNull])}) then { _x call earthworks_fnc_aiStuck } } forEach _mine;
 };
 
@@ -172,7 +173,9 @@ private _inside = {
             private _follow = objNull;      // walk behind this man, at the distance _gap
             if (_post isNotEqualTo []) then {
                 private _g = group _unit; private _k = currentWaypoint _g;
-                private _has = _k < count waypoints _g;         // (without orders it is equal, also when there never was one)
+                private _order = _k < count waypoints _g;       // (without orders it is equal, also when there never was one)
+                // (LAMBS gives a garrison the order to hold the middle of the area: everybody has his place already)
+                private _has = _order && {(_unit getVariable ["earthworks_garrison", 0]) != 2 || {waypointType [_g, _k] != "HOLD"}};
                 // a waypoint near by: only the leader goes there and stays, so that the next one gets its turn
                 _byPost = !(_has && {_unit == _leader});
                 // "stay here" somewhere near the group changes nothing for the others, every other order does
@@ -183,13 +186,15 @@ private _inside = {
                     } else { ((_leader getVariable ["earthworks_post", _post])#0) distance2D _at > 5 }
                 };
                 // (when a waypoint is deleted, the engine still remembers the order to go there)
-                if (_has) then { _g setVariable ["earthworks_lastWp", waypointPosition [_g, _k]] };
+                if (_order) then { _g setVariable ["earthworks_lastWp", waypointPosition [_g, _k]] };
+                private _alone = false;
                 if (isPlayer _leader || {_off}
                     || {!(_has && {_unit == _leader}) && {_mode == "LEADER PLANNED"} && {!unitReady _unit} && {currentCommand _unit in ["", "MOVE"]}
                         && {_dest distance2D (_post#0) > 15} && {_dest distance2D (_g getVariable ["earthworks_lastWp", [-1e5, 0, 0]]) > 5}
-                        && {_dest distance2D (_unit getVariable ["earthworks_myMove", [-1e5, 0, 0]]) > 5}}) then {
+                        && {_dest distance2D (_unit getVariable ["earthworks_myMove", [-1e5, 0, 0]]) > 5} && { _alone = _unit != _leader; true }}) then {
                     _byPost = false;
-                    { [_x, false] call earthworks_fnc_aiPost } forEach units _g;
+                    // (one man of a garrison who is sent off by himself: the others stay)
+                    { [_x, false] call earthworks_fnc_aiPost } forEach ([units _g, [_unit]] select (_alone && {(_unit getVariable ["earthworks_garrison", 0]) > 0}));
                     _post = [];
                 };
             };
@@ -239,7 +244,8 @@ private _inside = {
                     private _foe = _unit findNearestEnemy _unit;
                     private _busy = !isNull _foe && {_unit distance2D _foe < 500};
                     _dest = _post#0; _destIn = true;
-                    _go = _unit distance2D _dest > ([0.7, 3] select _busy);
+                    // (or on the ground right above a post in a tunnel)
+                    _go = _unit distance2D _dest > ([0.7, 3] select _busy) || {abs ((_dest#2) - _pz) > 1.5};
                     // he has arrived: the order that brought him here is done
                     if (!_go && {!(_unit getVariable ["earthworks_there", false])} && {currentCommand _unit != ""}) then { [_unit] call earthworks_fnc_aiThere };
                     if (!_go && {_busy isEqualTo (_unit getVariable ["earthworks_postLook", false])}) then {

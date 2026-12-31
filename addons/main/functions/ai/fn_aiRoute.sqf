@@ -66,14 +66,24 @@ if (_in) then {
     // [cost, point, ramp?]
     private _try = [];
     { if ((_dist#_x) < 1e8) then { _try pushBack [(_dist#_x) + ((_pos#_x) distance2D _from), _x, true] } } forEach _exits;
-    { private _d = _x distance2D _from; if (_d < 12 && {(_dist#_forEachIndex) < 1e8} && {!(_forEachIndex in _roofed)}) then { _try pushBack [(_dist#_forEachIndex) + _d + 8, _forEachIndex, false] } } forEach _pos;
+    private _reach = [12, 45] select (_try isEqualTo []);        // (no ramp anywhere: over the edge, also when he is above a tunnel further on)
+    { private _d = _x distance2D _from; if (_d < _reach && {(_dist#_forEachIndex) < 1e8} && {!(_forEachIndex in _roofed)}) then { _try pushBack [(_dist#_forEachIndex) + _d + 8, _forEachIndex, false] } } forEach _pos;
     _try sort true;
     private _c = earthworks_cellSize;
     private _free = {
         _x params ["", "_n", "_ramp"];
         private _e = _pos#_n;
         private _ok = true;
-        if (_ramp || _strict) then {    // the way there must not lead across another trench
+        // Over the roof of a hideout or tunnel and in right beside it: he would turn round while he is still up there, and follow
+        // his way on top of the room. So he goes in a bit further out
+        if (_far && !_ramp && {([_e#0, _e#1, (earthworks_cells getOrDefault [[floor (_e#0 / _c), floor (_e#1 / _c)], []]) param [3, []]] call earthworks_fnc_corridorDist) < 1.4}) then {
+            private _k = ceil ((_from distance2D _e) / 0.6);
+            for "_j" from 0 to _k do {
+                private _s = vectorLinearConversion [0, _k max 1, _j, _from, _e];
+                if (([_s#0, _s#1, (earthworks_cells getOrDefault [[floor (_s#0 / _c), floor (_s#1 / _c)], []]) param [3, []]] call earthworks_fnc_corridorDist) < 0) exitWith { _ok = false };
+            };
+        };
+        if (_ok && {_ramp || _strict}) then {    // the way there must not lead across another trench
             private _k = ceil ((_from distance2D _e) / 0.8);
             for "_j" from 0 to _k do {
                 private _s = vectorLinearConversion [0, _k max 1, _j, _from, _e];
@@ -87,9 +97,10 @@ if (_in) then {
             !isNull _o && {!(_o isKindOf "CAManBase")} && {!(_o isKindOf "earthworks_model_base")} && {!(isSimpleObject _o && {"earthworks" in toLowerANSI ((getModelInfo _o)#1)})}
         } < 0}
     };
-    private _strict = true;
+    private _strict = true; private _far = true;
     private _i = (_try select [0, 12]) findIf _free;
     if (_i < 0) then { _strict = false; _i = (_try select [0, 8]) findIf _free };
+    if (_i < 0) then { _far = false; _i = (_try select [0, 8]) findIf _free };
     if (_i >= 0) then {
         _way = (_try#_i#1) call _chain;
         // the men behind the leader come inside as well

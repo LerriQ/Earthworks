@@ -18,6 +18,12 @@ if (_on) then {
 } else {
     if (isNil { _unit getVariable "earthworks_post" }) exitWith {};
     _unit setVariable ["earthworks_post", nil, true];
+    // (from a garrison tool, see earthworks_fnc_aiGarrison: it is over there as well)
+    if ((_unit getVariable ["earthworks_garrison", 0]) > 0) then {
+        _unit setVariable ["earthworks_garrison", nil, true];
+        if (_unit getVariable ["zen_ai_garrisoned", false]) then { _unit setVariable ["zen_ai_garrisoned", false, true] };
+        if ((group _unit getVariable ["lambs_main_currentTactic", ""]) isEqualTo "taskGarrison") then { group _unit setVariable ["lambs_main_currentTactic", nil] };
+    };
     _unit setVariable ["earthworks_postLook", nil];
     _unit doWatch objNull;
     _unit setVariable ["lambs_danger_disableAI", nil, true];

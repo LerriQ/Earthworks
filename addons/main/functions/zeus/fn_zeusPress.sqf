@@ -10,12 +10,13 @@ switch (true) do {
         earthworks_zm set ["sides", _all];
     };
     case (_idc in [35, 36]): { earthworks_zm set ["around", _idc == 36] };
+    case (_idc in [42, 43, 44]): { earthworks_zm set ["under", _idc - 42] };
     case (_idc == 41): { earthworks_zm set ["quick", !(earthworks_zm get "quick")] };         // the text beside the checkbox
     case (_idc == 60): {
         private _plan = earthworks_zm get "plan";
         if (_plan isEqualTo []) exitWith {};
         [_plan, earthworks_zm get "quick"] call earthworks_fnc_manOrder;
-        earthworks_zeusLast = ["dir", "space", "quick", "radius"] apply { earthworks_zm get _x };
+        earthworks_zeusLast = ["dir", "space", "quick", "radius", "under"] apply { earthworks_zm get _x };
         [_plan, count (earthworks_zm get "men")] call earthworks_fnc_zeusDone;
         _disp closeDisplay 1;
     };

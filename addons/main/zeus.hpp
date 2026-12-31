@@ -19,7 +19,7 @@ class earthworks_zeusMan
     class controlsBackground
     {
         class Title: earthworks_zText { idc = 1; moving = 1; text = "  EARTHWORKS: MAN THE TRENCHES"; colorBackground[] = {0.77,0.51,0.08,0.95}; x = "safeZoneX + safeZoneW - 0.7165 * safeZoneH"; y = "safeZoneY + safeZoneH * 0.1500"; w = "0.3465 * safeZoneH"; h = "0.0300 * safeZoneH"; };
-        class Back: earthworks_zText { moving = 1; colorBackground[] = {0.08,0.08,0.08,0.82}; x = "safeZoneX + safeZoneW - 0.7165 * safeZoneH"; y = "safeZoneY + safeZoneH * 0.1800"; w = "0.3465 * safeZoneH"; h = "0.5160 * safeZoneH"; };
+        class Back: earthworks_zText { moving = 1; colorBackground[] = {0.08,0.08,0.08,0.82}; x = "safeZoneX + safeZoneW - 0.7165 * safeZoneH"; y = "safeZoneY + safeZoneH * 0.1800"; w = "0.3465 * safeZoneH"; h = "0.5550 * safeZoneH"; };
     };
     class controls
     {
@@ -44,9 +44,12 @@ class earthworks_zeusMan
         class Radius: RscXSliderH { idc = 22; x = "safeZoneX + safeZoneW - 0.7075 * safeZoneH"; y = "safeZoneY + safeZoneH * 0.4995"; w = "0.3285 * safeZoneH"; h = "0.0240 * safeZoneH"; };
         class Quick: earthworks_zCheck { idc = 40; tooltip = "On: they stand in the trench at once. Off: they walk there"; x = "safeZoneX + safeZoneW - 0.7075 * safeZoneH"; y = "safeZoneY + safeZoneH * 0.5385"; w = "0.0270 * safeZoneH"; h = "0.0360 * safeZoneH"; };
         class QuickText: earthworks_zButton { idc = 41; style = 0; text = "Quick Move: they are in the trench at once"; tooltip = "On: they stand in the trench at once. Off: they walk there"; colorBackground[] = {0,0,0,0}; colorFocused[] = {0,0,0,0}; x = "safeZoneX + safeZoneW - 0.6760 * safeZoneH"; y = "safeZoneY + safeZoneH * 0.5385"; w = "0.2970 * safeZoneH"; h = "0.0360 * safeZoneH"; };
-        class Info: earthworks_text { idc = 50; x = "safeZoneX + safeZoneW - 0.7097 * safeZoneH"; y = "safeZoneY + safeZoneH * 0.5790"; w = "0.3330 * safeZoneH"; h = "0.0690 * safeZoneH"; };
-        class Ok: earthworks_zButton { idc = 60; text = "MAN THE TRENCH"; tooltip = ""; default = 1; colorFocused[] = {0.77,0.51,0.08,0.95}; colorBackground[] = {0.77,0.51,0.08,0.95}; x = "safeZoneX + safeZoneW - 0.7075 * safeZoneH"; y = "safeZoneY + safeZoneH * 0.6540"; w = "0.2160 * safeZoneH"; h = "0.0345 * safeZoneH"; };
-        class No: earthworks_zButton { idc = 61; text = "CANCEL"; tooltip = "";  x = "safeZoneX + safeZoneW - 0.4870 * safeZoneH"; y = "safeZoneY + safeZoneH * 0.6540"; w = "0.1080 * safeZoneH"; h = "0.0345 * safeZoneH"; };
+        class U0: earthworks_zButton { idc = 42; text = "Trenches only"; tooltip = "Nobody in tunnels and hideouts";  x = "safeZoneX + safeZoneW - 0.7075 * safeZoneH"; y = "safeZoneY + safeZoneH * 0.5805"; w = "0.1080 * safeZoneH"; h = "0.0300 * safeZoneH"; };
+        class U1: earthworks_zButton { idc = 43; text = "Tunnels as well"; tooltip = "Every third man goes into the tunnels and hideouts, more if the trenches are full";  x = "safeZoneX + safeZoneW - 0.5972 * safeZoneH"; y = "safeZoneY + safeZoneH * 0.5805"; w = "0.1080 * safeZoneH"; h = "0.0300 * safeZoneH"; };
+        class U2: earthworks_zButton { idc = 44; text = "Tunnels only"; tooltip = "Everybody goes into the tunnels and hideouts";  x = "safeZoneX + safeZoneW - 0.4870 * safeZoneH"; y = "safeZoneY + safeZoneH * 0.5805"; w = "0.1080 * safeZoneH"; h = "0.0300 * safeZoneH"; };
+        class Info: earthworks_text { idc = 50; x = "safeZoneX + safeZoneW - 0.7097 * safeZoneH"; y = "safeZoneY + safeZoneH * 0.6180"; w = "0.3330 * safeZoneH"; h = "0.0690 * safeZoneH"; };
+        class Ok: earthworks_zButton { idc = 60; text = "MAN THE TRENCH"; tooltip = ""; default = 1; colorFocused[] = {0.77,0.51,0.08,0.95}; colorBackground[] = {0.77,0.51,0.08,0.95}; x = "safeZoneX + safeZoneW - 0.7075 * safeZoneH"; y = "safeZoneY + safeZoneH * 0.6930"; w = "0.2160 * safeZoneH"; h = "0.0345 * safeZoneH"; };
+        class No: earthworks_zButton { idc = 61; text = "CANCEL"; tooltip = "";  x = "safeZoneX + safeZoneW - 0.4870 * safeZoneH"; y = "safeZoneY + safeZoneH * 0.6930"; w = "0.1080 * safeZoneH"; h = "0.0345 * safeZoneH"; };
     };
 };
 class RscListNBox;

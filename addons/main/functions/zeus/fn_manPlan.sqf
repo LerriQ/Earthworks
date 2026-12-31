@@ -2,16 +2,37 @@
  * earthworks_fnc_manPlan - who stands where when soldiers man a trench? Only calculates, nobody moves
  * Places are taken from the given point outwards, on the side of the trench that looks the wanted way. If they
  * do not suffice, the men move closer together, then the flanks and a second line are used, then the next trench.
- * Params: [soldiers, position, heading (-1 = all round), metres between two men, how far away a trench may be]
+ * Params: [soldiers, position, heading (-1 = all round), metres between two men, how far away a trench may be,
+ *         tunnels and hideouts: 0 = nobody, 1 = every third man (more if the trenches are full), 2 = everybody (default: 1)]
  * Returns: [[soldier, position ASL, heading], ...]   Who is missing in there found no place
  */
-params ["_units", "_at", "_dir", "_space", "_radius"];
+params ["_units", "_at", "_dir", "_space", "_radius", ["_under", 1]];
 private _want = count _units;
 if (_want == 0) exitWith { [] };
 // where others stand, or will stand
 private _others = (allUnits - _units) select { alive _x && {isNull objectParent _x} && {_x distance2D _at < _radius + 200} } apply { (_x getVariable ["earthworks_post", [getPosASL _x]])#0 };
 private _guns = (ASLToAGL [_at#0, _at#1, 0]) nearEntities ["StaticWeapon", _radius + 100];
 private _taken = [];
+private _systems = [_at, _radius] call earthworks_fnc_manSystems;
+// below the ground: nearest system first, no matter which way they look
+private _low = [];
+if (_under > 0) then {
+    { private _k = _forEachIndex; { _low pushBack [_k, round ((_x#0) distance2D _at), count _low, _x#0, _x#1] } forEach ([_x] call earthworks_fnc_manRooms) } forEach _systems;
+    _low sort true;
+};
+private _below = {      // so many men in all
+    params ["_upTo"];
+    private _s = _space max 1.2;
+    while { _s > 0 && {count _taken < _upTo} } do {
+        {
+            if (count _taken >= _upTo) exitWith {};
+            private _p = _x#3;
+            if (_taken findIf { (_x#0) distance2D _p < _s } < 0 && {_others findIf { _x distance2D _p < _s } < 0}) then { _taken pushBack [_p, _x#4] };
+        } forEach _low;
+        _s = if (_s > 1.21) then { 1.2 max (0.7 * _s) } else { 0 };
+    };
+};
+[[0, ceil (_want / 3), _want] select _under] call _below;
 {
     private _views = createHashMap;     // section and side -> is there another trench in front of it?
     private _spots = [];
@@ -41,7 +62,8 @@ private _taken = [];
         };
     } forEach [[0, 1], [2, 3], [4, 5]];
     if (count _taken >= _want) exitWith {};
-} forEach ([_at, _radius] call earthworks_fnc_manSystems);
+} forEach ([_systems, []] select (_under == 2));
+if (_under == 1) then { [_want] call _below };
 if (_taken isEqualTo []) exitWith { [] };
 
 // everybody goes to the place that is nearest along the line, groups stay together: no ways cross

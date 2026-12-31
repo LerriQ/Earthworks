@@ -242,7 +242,8 @@ version**, on dedicated servers and when you host yourself. A copied campaign ta
   stay. With "engage at will" (red) the game sends them out of the trench to attack. Soldiers told to hold
   their fire stay down in the lane.
 - To pin a soldier in a trench (Zeus, scripts) switch off his MOVE ability, not PATH: the mod uses PATH itself.
-- Garrison tools (LAMBS, Zeus Enhanced) find places on the firing steps and in hideouts.
+- Garrison tools (LAMBS, Zeus Enhanced) find places on the firing steps, in hideouts and in tunnels. The soldiers go there, or stand there at
+  once, and hold the place like a post until the tool lets them go or their group gets a waypoint. LAMBS fills tunnels and hideouts first.
 - Whoever meets an enemy in the trench, or on the last metres to it, stops and fights. His order waits until nobody is in sight any more.
 - AI soldiers never build by themselves. Only a player can tell his own squad to help ("Order squad to build"); switch that off
   with the setting "AI squad members can build".
@@ -308,6 +309,8 @@ infantry around that place. A window opens, and arrows in the trench show live w
   short, they stand closer together, then use the flanks and a second line, then the next trench.
 - **This group / Everybody near** - with sides and radius. It starts with the enemies of the players.
 - **Quick Move** - ticked: they stand in the trench at once. Not ticked: they walk, 70 m take about half a minute.
+- **Trenches only / Tunnels as well / Tunnels only** - with "as well" every third man goes into the tunnels and hideouts of the system, and more
+  of them when the trenches are full. The entries of the right click menu use the choice made here last.
 
 They hold their posts like soldiers placed in the editor (see above) until they get a waypoint. A new order turns the same squad to
 another side in some seconds. Crews of vehicles and weapons, prisoners and groups with players in them are left alone. The
@@ -316,6 +319,7 @@ places for tripod weapons stay free.
 ## For mission and mod makers
 - Man a trench by script (where you like): `[[units _group, _posASL, 90, 5, 250] call earthworks_fnc_manPlan, false] call earthworks_fnc_manOrder;`
   90 = heading (-1 all round), 5 = metres between two men, 250 = how far away the trench may be, false = on foot (true = at once).
+  A sixth value of manPlan is for tunnels and hideouts: 0 = nobody, 1 = every third man (default), 2 = everybody.
 
 - Allow or forbid one unit to use the wheel, whatever the settings say: `_unit setVariable ["earthworks_canBuild", true, true];`
 - Give a truck another load: `_truck setVariable ["earthworks_truck", 3000, true];`
@@ -339,6 +343,15 @@ places for tripod weapons stay free.
 - 3.5.1: **real shadows:** open trenches, covered trenches and foxholes throw shadows now. Until now only hideouts, tunnels and sandbags did.
 - 3.5.1: **leaner models:** 46 percent fewer points, rounder posts and logs, and a middle level of detail for hideouts.
 - 3.5.1: **slopes:** single trench sections, walls and pieces of ground on a slope could let shots through at their upper end.
+- 3.5.2: **trench edges:** along the edge of a trench, above all beside its ramps, people sank into the bank or the wall, looked through the
+  earth and were thrown up again. The bank can be walked on up to its very edge now, and the walls beside ramps hold.
+- 3.5.2: **falling under the ground:** whoever slid down the ladder of a Bunker Tower that stands over a trench system or a tunnel ended up below
+  the grass. The same after a teleport or an explosion. Now you are put back on the ground at once.
+- 3.5.2: **garrison tools (LAMBS, Zeus Enhanced):** soldiers they send into a trench or tunnel find the way and stay there. Until now those
+  on foot came out again after half a minute. Tunnels have places for them now.
+- 3.5.2: **AI on the roof of a hideout:** squads that came from behind it often walked about on top instead of going in.
+- 3.5.2: **Man the Trenches** sends every third man into the tunnels and hideouts of the trench system. New choice in the window: trenches only,
+  tunnels as well, tunnels only.
 
 ### New in version 3.4
 

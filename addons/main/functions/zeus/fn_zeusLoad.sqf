@@ -9,7 +9,7 @@ _s ctrlAddEventHandler ["SliderPosChanged", { earthworks_zm set ["radius", 10 * 
 // compass: north at the top, the middle means all round
 { (_disp displayCtrl (10 + _forEachIndex)) setVariable ["earthworks_dir", _x] } forEach [315, 0, 45, 270, -1, 90, 225, 180, 135];
 { (_disp displayCtrl (30 + _forEachIndex)) setVariable ["earthworks_side", _x] } forEach [west, east, independent];
-{ (_disp displayCtrl _x) ctrlAddEventHandler ["ButtonClick", { _this call earthworks_fnc_zeusPress }] } forEach [10, 11, 12, 13, 14, 15, 16, 17, 18, 30, 31, 32, 35, 36, 41, 60, 61];
+{ (_disp displayCtrl _x) ctrlAddEventHandler ["ButtonClick", { _this call earthworks_fnc_zeusPress }] } forEach [10, 11, 12, 13, 14, 15, 16, 17, 18, 30, 31, 32, 35, 36, 41, 42, 43, 44, 60, 61];
 (_disp displayCtrl 40) ctrlAddEventHandler ["CheckedChanged", { earthworks_zm set ["quick", (_this#1) == 1]; earthworks_zm set ["dirty", true] }];
 if ((earthworks_zm get "groups") isEqualTo []) then { (_disp displayCtrl 35) ctrlEnable false };
 _disp displayAddEventHandler ["Unload", {

@@ -5,7 +5,7 @@ earthworks_zm set ["dirty", false];
 earthworks_zm set ["next", diag_tickTime + 2];
 private _around = earthworks_zm get "around"; private _space = earthworks_zm get "space"; private _radius = earthworks_zm get "radius"; private _sides = earthworks_zm get "sides"; private _dir = earthworks_zm get "dir";
 private _men = [earthworks_zm get "at", _radius, _sides, [earthworks_zm get "groups", []] select _around] call earthworks_fnc_manFind;
-private _plan = [_men, earthworks_zm get "at", _dir, _space, 250] call earthworks_fnc_manPlan;
+private _plan = [_men, earthworks_zm get "at", _dir, _space, 250, earthworks_zm get "under"] call earthworks_fnc_manPlan;
 earthworks_zm set ["men", _men]; earthworks_zm set ["plan", _plan];
 
 private _mark = {       // a chosen button is orange
@@ -16,6 +16,7 @@ private _mark = {       // a chosen button is orange
 };
 for "_i" from 10 to 18 do { [_i, ((_disp displayCtrl _i) getVariable "earthworks_dir") == _dir] call _mark };
 for "_i" from 30 to 32 do { [_i, _around && {((_disp displayCtrl _i) getVariable "earthworks_side") in _sides}] call _mark; (_disp displayCtrl _i) ctrlEnable _around };
+for "_i" from 42 to 44 do { [_i, (earthworks_zm get "under") == _i - 42] call _mark };
 [35, !_around] call _mark; [36, _around] call _mark;
 (_disp displayCtrl 40) cbSetChecked (earthworks_zm get "quick");
 (_disp displayCtrl 22) ctrlEnable _around;
