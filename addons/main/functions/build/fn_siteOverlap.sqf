@@ -5,7 +5,7 @@
  * Params: [definition, position ASL, radius, wall it is joined to]
  */
 params ["_def", "_pos", "_radius", ["_joined", objNull]];
-private _isNet = { (_this get "parts") findIf { !("CamoNet" in str (_x#0)) } < 0 };        // nothing but nets
+private _isNet = { (_this get "parts") findIf { !("CamoNet" in str (_x#0) || {(_x#0) isEqualTo "earthworks_bush"}) } < 0 };        // nothing but nets or bushes
 if (_def call _isNet) exitWith { false };
 private _onTrench = earthworks_sites findIf {
     // finished trenches may hold things, planned ones will still be dug here

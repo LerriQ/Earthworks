@@ -25,6 +25,11 @@ if (_trench || _upgrade) then {
         _ghosts pushBack [_o, _offset, _pdir, _h];
         _radius = _radius max ((vectorMagnitude [_offset#0, _offset#1, 0]) + 0.5 * (((_max#0) - (_min#0)) max ((_max#1) - (_min#1))));
     } forEach (_def get "parts");
+    // bushes: [object, offset, heading, height of its middle, size]
+    {
+        private _made = [(getPosASL player) vectorAdd [0, 0, -300], _x#2] call earthworks_fnc_plant;
+        _ghosts pushBack [_made#0, [_x#0, _x#1, 0], 47 * _forEachIndex, _made#2, _made#1];
+    } forEach (_def get "plants");
 };
 { player disableCollisionWith (_x#0) } forEach _ghosts;
 

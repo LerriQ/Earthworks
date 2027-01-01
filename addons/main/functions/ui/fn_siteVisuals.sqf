@@ -32,8 +32,8 @@ if (_now > earthworks_dummyScan) then {
                 if (_class == "") then { continue };
                 private _o = _class createVehicleLocal [0, 0, 0];
                 _o setVectorDirAndUp [([_dir + _turn, _up] call earthworks_fnc_basis)#1, _up];
-                if ("_net_" in _class) then { _o setObjectTexture [0, [_pos] call earthworks_fnc_upColour] };
-                _list pushBack [_o, _pos, _up, 1.1];
+                [_o, _class, _pos, false] call earthworks_fnc_upPaint;
+                _list pushBack [_o, _pos, _up, if ("_net_vehicle" in _class) then { 3 } else { 1.1 }];
             } else {
                 {
                     _x params ["_class", "_offset", "_pdir", "_mode"];
@@ -50,6 +50,7 @@ if (_now > earthworks_dummyScan) then {
                         _list pushBack [_o, [_pos, _basis, _offset vectorAdd [0, 0, _h]] call earthworks_fnc_toWorld, _up, 0.88 * (_max#2 + _h)];
                     };
                 } forEach (_def get "parts");
+                { _list pushBack [_x#0, (_x#3) vectorAdd [0, 0, _x#2], _up, 1.6 * (_x#2)] } forEach ([_def, _pos, _dir, _up, _root] call earthworks_fnc_plantSite);
             } };
             {
                 _x params ["_o", "_wp", "_u", "_h"];

@@ -13,10 +13,12 @@ earthworks_cats = [];
         if (getText (_x >> "category") == _cat && {getText (_x >> "name") != ""}) then {
             private _c = _x;
             private _def = createHashMapFromArray [["id", configName _x]];
-            { _def set [_x, getText (_c >> _x)] } forEach ["name", "desc", "category", "type", "piece", "icon", "mirror", "up", "below", "kin", "onBuilt", "onRemoved"];
+            { _def set [_x, getText (_c >> _x)] } forEach ["name", "desc", "category", "type", "piece", "icon", "mirror", "up", "below", "kin", "kinName", "limitBy", "onBuilt", "onRemoved"];
             if ((_def get "kin") == "") then { _def set ["kin", _def get "id"] };
+            if ((_def get "kinName") != "") then { _def set ["kinName", (_def get "kinName") + " "] };
             { _def set [_x, getNumber (_c >> _x)] } forEach ["cost", "work", "fob", "limit", "align", "snap", "maxSlope", "run", "fits", "link", "deploy"];
             _def set ["parts", getArray (_c >> "parts")];
+            _def set ["plants", getArray (_c >> "plants")];
             _def set ["props", (getArray (_c >> "props")) select { isClass (configFile >> "CfgVehicles" >> _x#0) }];
             // leave out objects that do not exist in this game installation
             private _missing = (_def get "parts") findIf {
@@ -41,7 +43,7 @@ earthworks_cats = [];
 // earthworks_versions: id -> its entry, for what has more than one version
 private _plain = earthworks_cats; earthworks_cats = [];
 earthworks_versions = createHashMap;
-earthworks_wheelVer = createHashMap;        // first id of an entry -> the version the player used last
+earthworks_wheelVer = createHashMap;        // first id of an entry -> id of the version the player used last
 private _layout = ("true" configClasses (_cfg >> "Wheel")) apply {
     private _entries = [];
     {
@@ -66,6 +68,9 @@ private _taken = [];
     _ids = _ids select { !(_x in _placed) };
     if (!(_id in _taken) && {_ids isNotEqualTo []}) then { earthworks_cats pushBack [_id, _name, _icon, _desc, _ids, _ids apply { ["", [_x], [""]] }] };
 } forEach _plain;
+earthworks_catOf = createHashMap;            // id -> segment of the wheel
+{ private _cat = _x#0; { earthworks_catOf set [_x, _cat] } forEach (_x#4) } forEach earthworks_cats;
+call earthworks_fnc_rulesRead;
 // plain sections that can take the place of each other: [metres from node to node, definition id, piece], shortest first
 earthworks_lengths = []; earthworks_tunnelLengths = [];
 {

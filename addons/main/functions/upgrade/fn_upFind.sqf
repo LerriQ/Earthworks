@@ -15,7 +15,7 @@ private _near = {       // [section, metres to the right of its middle] or []
     params ["_p", "_reach"];
     private _r = [];
     {
-        if (!isNull _x && {(_x getVariable ["earthworks_links", -1]) isEqualType []} && {_x distance2D _p < 9} && {_x getVariable ["earthworks_built", false]}) then {
+        if (!isNull _x && {(_x getVariable ["earthworks_links", -1]) isEqualType []} && {_x distance2D _p < 13} && {_x getVariable ["earthworks_built", false]}) then {
             private _name = (earthworks_defs getOrDefault [_x getVariable ["earthworks_def", ""], createHashMap]) getOrDefault ["piece", ""];
             if ((earthworks_pieces getOrDefault [_name, createHashMap]) getOrDefault ["tunnel", true]) then { continue };
             (_x getVariable "earthworks_pose") params ["_pos", "_dir", "_up"];
@@ -26,6 +26,13 @@ private _near = {       // [section, metres to the right of its middle] or []
     _r
 };
 private _hit = [_aim, 1.9] call _near;
+if (_hit isEqualTo []) then {       // seen from the side the look goes through the opening and far into the ground behind it: where does it pass the surface?
+    private _dir = _from vectorFromTo _to;
+    for "_s" from 1 to (_from distance _aim) step 0.25 do {
+        private _p = _from vectorAdd (_dir vectorMultiply _s);
+        if ((_p#2) < ([_p#0, _p#1] call earthworks_fnc_origHeight) + 0.05) exitWith { _hit = [_p, 1.2] call _near };
+    };
+};
 if (_hit isEqualTo []) then { _hit = [getPosASL _unit, 0.3] call _near; if (_hit isNotEqualTo []) then { _hit set [1, 0] } };
 if (_hit isEqualTo []) exitWith { [objNull, 1] };
 _hit params ["_host", "_right"];

@@ -10,11 +10,12 @@ private _t = diag_tickTime;
 // the numbers from the editor, see earthworks_fnc_edenSync: -1 did not fit there either, -2 was never looked at (a script made it)
 private _skip = 0; private _order = [];
 {
+    private _ent = _x;
     private _no = _x getVariable ["earthworks_order", -2];
     if (_no == -1) then { _skip = _skip + 1 } else {
         (getPosWorld _x) params ["_px", "_py"];
         _order pushBack [[_no, 1e6] select (_no < 0), _forEachIndex, [getText (configOf _x >> "earthworks_def"), _px, _py, getDir _x, _no >= 0, objNull], _x getVariable ["earthworks_deploySide", "NONE"],
-            [_x getVariable ["earthworks_upNet", false], _x getVariable ["earthworks_upR", false], _x getVariable ["earthworks_upL", false]]];
+            ["upNet", "upR", "upL", "upBR", "upBL", "upBridge"] apply { _ent getVariable ["earthworks_" + _x, false] }];
     };
 } forEach _ents;
 _order sort true;
@@ -33,7 +34,7 @@ if (_deploy findIf { _x != "NONE" } >= 0) then { call earthworks_fnc_deployState
             private _up = [_x#0, _site, _x#1, sideUnknown] call earthworks_fnc_srvUp;
             if (!isNull _up) then { [_up, 1] call earthworks_fnc_srvProgress };
         };
-    } forEach [["UpNet", 0], ["UpParapet", 1], ["UpParapet", -1]];
+    } forEach [["UpNet", 0], ["UpParapet", 1], ["UpParapet", -1], ["UpBank", 1], ["UpBank", -1], ["UpBridge", 2]];
 } forEach _ups;
 publicVariable "earthworks_nodes";
 publicVariable "earthworks_sites";

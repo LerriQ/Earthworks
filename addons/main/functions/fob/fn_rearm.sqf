@@ -17,9 +17,9 @@ private _fill = {
         _given = _given + 1;
     };
 };
-[primaryWeapon _unit, primaryWeaponMagazine _unit, [7, 3] select (getNumber (configFile >> "CfgMagazines" >> ((primaryWeaponMagazine _unit) param [0, ""]) >> "count") > 60)] call _fill;
-[handgunWeapon _unit, handgunMagazine _unit, 3] call _fill;
-[secondaryWeapon _unit, secondaryWeaponMagazine _unit, 2] call _fill;
+[primaryWeapon _unit, primaryWeaponMagazine _unit, [earthworks_set_ammoRifle, earthworks_set_ammoMG] select (getNumber (configFile >> "CfgMagazines" >> ((primaryWeaponMagazine _unit) param [0, ""]) >> "count") > 60)] call _fill;
+[handgunWeapon _unit, handgunMagazine _unit, earthworks_set_ammoPistol] call _fill;
+[secondaryWeapon _unit, secondaryWeaponMagazine _unit, earthworks_set_ammoLauncher] call _fill;
 {
     _x params ["_mag", "_want"];
     private _have = { _x == _mag } count (magazines _unit);
@@ -28,5 +28,19 @@ private _fill = {
         _unit addMagazine _mag;
         _given = _given + 1;
     };
-} forEach [["HandGrenade", 2], ["SmokeShell", 2]];
-[[format ["Picked up %1 magazines", _given], "You are already fully stocked"] select (_given == 0)] call earthworks_fnc_notify;
+} forEach [["HandGrenade", earthworks_set_ammoFrag], ["SmokeShell", earthworks_set_ammoSmoke]];
+// what the settings add: "class : number, ..."
+private _more = 0;
+{
+    (_x splitString ":=") params [["_item", ""], ["_want", "1"]];
+    _item = trim _item;
+    private _mag = isClass (configFile >> "CfgMagazines" >> _item);
+    if (_item == "" || {!_mag && {!isClass (configFile >> "CfgWeapons" >> _item)}}) then { continue };
+    private _have = { _x == _item } count (if (_mag) then { magazines _unit } else { items _unit });
+    for "_i" from _have to (round parseNumber _want - 1) do {
+        if !(_unit canAdd _item) exitWith {};
+        if (_mag) then { _unit addMagazine _item } else { _unit addItem _item };
+        _more = _more + 1;
+    };
+} forEach (earthworks_set_ammoMore splitString ",;");
+[[if (_more == 0) then { format ["Picked up %1 magazines", _given] } else { format ["Picked up %1 magazines and %2 other items", _given, _more] }, "You are already fully stocked"] select (_given + _more == 0)] call earthworks_fnc_notify;

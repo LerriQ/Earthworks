@@ -20,7 +20,7 @@ if ((_def get "link") > 0) exitWith {
     (_d displayCtrl 1) ctrlSetStructuredText parseText format ["<t align='center' shadow='2'>%1: %2<br/><t size='0.8' color='#d0d0d0'>%3</t></t>", _def get "name", _text, _keys joinString "   |   "];
 };
 private _keys = if (earthworks_pl get "upgrade") then {
-    (if ((_def get "up") == "net") then { ["Look at a section of a trench"] } else { ["Look at the edge where they should go", "F: other side"] }) + ["LMB: place", "RMB: done"]
+    (if ((_def get "up") in ["net", "bridge"]) then { ["Look at a section of a trench"] } else { ["Look at the edge where they should go", "F: other side"] }) + ["LMB: place", "RMB: done"]
 } else { if (earthworks_pl get "trench") then {
     private _two = (_def get "run") > 1 || {(_def get "piece") in ["bay", "gun", "bunker"]} || {(_def get "mirror") != ""};
     ([["Scroll: turn", "Ctrl+Scroll: fine"], ["Scroll: next direction"]] select _snapped) + ([[], ["F: other side"]] select _two) + ["LMB: place", "RMB: done"]
@@ -28,10 +28,8 @@ private _keys = if (earthworks_pl get "upgrade") then {
     ["Scroll: turn", "Ctrl+Scroll: fine", "Shift+Scroll: height", ["F: level", "F: follow slope"] select (earthworks_pl get "level"), "LMB: place", "RMB: cancel"]
 } };
 private _same = earthworks_versions getOrDefault [_def get "id", []];
-if (_same isNotEqualTo []) then {
-    _same params ["", "_ids", "_names"];
-    _keys insert [(count _keys) - 2, [format ["R: %1", _names#(((_ids find (_def get "id")) + 1) mod count _ids)]]];
-};
+private _next = [_def get "id"] call earthworks_fnc_nextVersion;
+if (_next >= 0) then { _keys insert [(count _keys) - 2, [format ["R: %1", _same#2#_next]]] };
 private _head = if (_reason == "") then {
     private _part = if (count (earthworks_pl get "plan") > 1) then { format [", %1 sections", earthworks_pl get "count"] } else { "" };
     format ["<t color='#7dff8a'>%1%2%3</t>", _def get "name", _part, ["", " (connected)"] select _snapped]

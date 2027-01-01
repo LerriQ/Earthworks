@@ -21,6 +21,23 @@ if (earthworks_plantRound isEqualTo []) then {
     { if (isNull (_y#1) || {_c distance2D [_x#3, _x#4] > PLANT_FAR + 12}) then { _gone pushBack _x } } forEach earthworks_plants;
     { private _e = earthworks_plants deleteAt _x; earthworks_plantNo = earthworks_plantNo - count (_e#0); { deleteVehicle _x } forEach (_e#0) } forEach _gone;
     if (_much <= 0) exitWith {};
+    // nothing grows through a bridge or a bank of earth: [section, half its length, from, to (metres to its right)]. Where one is new, the ground is planted again
+    private _over = [];
+    {
+        if (isNull _x || {!(_x getVariable ["earthworks_built", false])}) then { continue };
+        private _up = (earthworks_defs getOrDefault [_x getVariable ["earthworks_def", ""], createHashMap]) getOrDefault ["up", ""];
+        if !(_up in ["bank", "bridge"]) then { continue };
+        (_x getVariable ["earthworks_on", [objNull, 0]]) params ["_host", "_side"];
+        if (isNull _host || {_host distance2D _c > PLANT_FAR + 12}) then { continue };
+        (_x getVariable "earthworks_pose") params ["_p", "_d"];
+        _over pushBack ([_p#0, _p#1, _d, 3] + (if (_up == "bridge") then { [-4.4, 4.4] } else { [[-2.3, -1], [1, 2.3]] select (_side > 0) }));
+    } forEach earthworks_near;
+    {
+        _x params ["_px", "_py"];
+        private _gone = (keys earthworks_plants) select { [_x#3, _x#4] distance2D [_px, _py] < 9 };
+        { private _e = earthworks_plants deleteAt _x; earthworks_plantNo = earthworks_plantNo - count (_e#0); { deleteVehicle _x } forEach (_e#0) } forEach _gone;
+    } forEach ((_over - earthworks_plantOver) + (earthworks_plantOver - _over));
+    earthworks_plantOver = _over;
     private _s = earthworks_cellSize;
     { private _far = _c distance2D [((_x#0) + 0.5) * _s, ((_x#1) + 0.5) * _s]; if (_far < PLANT_FAR + _s) then { earthworks_plantRound pushBack [_far, _x] } } forEach earthworks_cells;
     earthworks_plantRound sort false;       // the nearest last
@@ -54,7 +71,12 @@ if (_cell isNotEqualTo []) then {
                     if (_tri > 1) then { private _f = _fields select floor ((count _fields) * call _chance); _dx = _dx + _s * (_f#0 - _org#0); _dy = _dy + _s * (_f#1 - _org#1) };
                     private _r = call _chance; private _h = 360 * call _chance; private _grow = call _chance;
                     private _k = _kinds findIf { _r = _r - (_x#1); _r <= 0 };       // (what is left over stays bare, as in the game)
-                    if (_k >= 0 && {([_mx + _dx, _my + _dy, _near] call earthworks_fnc_corridorDist) > 1.75}) then {
+                    if (_k >= 0 && {([_mx + _dx, _my + _dy, _near] call earthworks_fnc_corridorDist) > 1.75} && {!isOnRoad [_mx + _dx, _my + _dy, 0]} && {earthworks_plantOver findIf {
+                        _x params ["_px", "_py", "_d", "_half", "_from", "_to"];
+                        private _ex = _mx + _dx - _px; private _ey = _my + _dy - _py;
+                        private _right = _ex * cos _d - _ey * sin _d;
+                        _right > _from && {_right < _to} && {abs (_ex * sin _d + _ey * cos _d) < _half}
+                    } < 0}) then {
                         (_kinds#_k) params ["_model", "", "_small", "_large"];
                         private _p = _at vectorAdd [_dx, _dy, -((_up#0) * _dx + (_up#1) * _dy) / (_up#2)];
                         private _g = createSimpleObject [_model, _p, true];

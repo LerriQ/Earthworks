@@ -8,7 +8,7 @@ if (earthworks_aiSpots isNotEqualTo []) exitWith { earthworks_aiSpots };
     _x params ["_site", "_first", "_last"];
     if (isNull _site) then { continue };
     // (a section never moves, but the editor may use the object again)
-    private _pose = (_site getVariable "earthworks_pose") + [_site getVariable ["earthworks_par", []]];
+    private _pose = (_site getVariable "earthworks_pose") + [_site getVariable ["earthworks_par", []], _site getVariable ["earthworks_bank", []], _site getVariable ["earthworks_bridge", false]];
     (_site getVariable ["earthworks_spots", [[], []]]) params ["_was", "_list"];
     if (_was isNotEqualTo _pose) then {
         // not where the walls of the crossings begin

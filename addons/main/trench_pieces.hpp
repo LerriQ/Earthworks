@@ -144,6 +144,21 @@ class TrenchPieces
         lamps[] = {};
         roofed = 0; tunnel = 0;
     };
+    class vehicleT
+    {
+        object = "earthworks_trench_vehicleT";
+        depth = 1.4;
+        connectors[] = {{0,6.1,0}};
+        corridor[] = {{-1.6667,-8.6,-1.6667,4,0.8333,1.25},{0,-8.6,0,4,0.8333,1.25},{1.6667,-8.6,1.6667,4,0.8333,1.25},{0,4,0,6.1,1.1,1.4}};
+        rooms[] = {};
+        path[] = {{{0,6.1,-1.4},{0,3.85,-1.25},{2.05,3.3,-1.25},{2.05,-3.6,-1.25},{2.05,-9.2,0.02},{2.05,-13.2,0.05}}};
+        arms[] = {};
+        outline[] = {};
+        places[] = {};
+        lamps[] = {};
+        span = 16.4;
+        roofed = 0; tunnel = 0;
+    };
     class hub180
     {
         object = "earthworks_trench_hub180";

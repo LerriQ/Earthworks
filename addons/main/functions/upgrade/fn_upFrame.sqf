@@ -4,7 +4,11 @@ if (_now < (earthworks_pl get "checked")) exitWith {};
 earthworks_pl set ["checked", _now + 0.08];
 private _unit = earthworks_pl get "unit"; private _def = earthworks_pl get "def";
 ([_unit, (earthworks_pl get "ghosts") apply { _x#0 }] call earthworks_fnc_upFind) params ["_host", "_side"];
-if ((_def get "up") == "net") then { _side = 0 } else { if (earthworks_pl get "flip") then { _side = -_side } };
+switch (_def get "up") do {
+    case "net": { _side = 0 };
+    case "bridge": { _side = 2 };
+    default { if (earthworks_pl get "flip") then { _side = -_side } };
+};
 private _who = side group _unit;
 private _reason = [_def, _host, _side, _who] call earthworks_fnc_upCheck;
 private _class = ""; private _turn = 0;
@@ -22,7 +26,7 @@ if ([_host, _side, _class] isNotEqualTo (earthworks_pl get "seen")) then {
         player disableCollisionWith _o;
         _o setVectorDirAndUp [([_dir + _turn, _up] call earthworks_fnc_basis)#1, _up];
         _o setPosWorld _pos;
-        if (_side == 0) then { _o setObjectTexture [0, [_pos] call earthworks_fnc_upColour] };
+        [_o, _class, _pos, false] call earthworks_fnc_upPaint;
         earthworks_pl set ["ghosts", [[_o, [0, 0, 0], 0, 0]]];
         earthworks_pl set ["outline", [_def, _pos, _dir, _up, _who, [_class, _turn]] call earthworks_fnc_outline];
     };

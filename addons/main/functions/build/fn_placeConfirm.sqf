@@ -26,7 +26,7 @@ if (earthworks_pl get "upgrade") then {
 } };
 playSoundUI ["addItemOK", 0.8];
 // walls and trenches are built in runs, so keep going until the player cancels
-private _run = (earthworks_pl get "trench" && {!((_def get "piece") in ["foxhole", "vehicle"])} && {(_def get "mirror") == ""}) || {(_def get "snap") > 0} || {earthworks_pl get "upgrade"};
+private _run = (earthworks_pl get "trench" && {!((_def get "piece") in ["foxhole", "vehicle", "vehicleT"])} && {(_def get "mirror") == ""}) || {(_def get "snap") > 0} || {earthworks_pl get "upgrade"};
 if (_run || _shift) then {
     earthworks_pl set ["reason", "Placing..."];
     earthworks_pl set ["checked", diag_tickTime + 0.25];

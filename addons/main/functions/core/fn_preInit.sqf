@@ -1,6 +1,7 @@
 /* earthworks_fnc_preInit - shared state for every machine */
 earthworks_cellSize = getTerrainInfo#2;
 earthworks_cells = createHashMap;        // [ix, iy] -> [original heights, tile -> object, corridors, rooms]
+earthworks_whoSet = false; earthworks_leftOut = []; earthworks_swap = createHashMap; earthworks_catOf = createHashMap;     // what the settings say, see earthworks_fnc_rulesRead
 earthworks_offsets = createHashMap;      // class -> [height of model centre above ground, bounding box]
 // AI soldiers in trenches (functions\ai), on the machine they are local to
 earthworks_zones = createHashMap; earthworks_zonesNew = true; earthworks_aiNear = []; earthworks_aiNext = 0; earthworks_aiHeld = []; earthworks_aiLed = []; earthworks_aiLedT = 0; earthworks_aiGraph = []; earthworks_aiDists = createHashMap; earthworks_aiSpots = []; earthworks_aiGaits = createHashMap;
@@ -50,6 +51,7 @@ earthworks_pieces = createHashMap;
         ["object", getText (_x >> "object")],
         ["looks", getArray (_x >> "looks")],         // the same piece with other boards and bumps
         ["depth", getNumber (_x >> "depth")],
+        ["span", getNumber (_x >> "span")],         // metres from the node to the far end of a long piece with one end
         ["connectors", (getArray (_x >> "connectors")) apply { _x select [0, 3] }],
         ["corridor", getArray (_x >> "corridor")],
         ["rooms", getArray (_x >> "rooms")],

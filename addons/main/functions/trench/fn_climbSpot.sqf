@@ -20,6 +20,7 @@ for "_a" from 0 to 330 step 30 do {        // 0 = straight ahead
     while { _d < 3 && {([_px + _d * _sx, _py + _d * _sy] call _away) < 0.6} } do { _d = _d + 0.2 };
     // sandbags on the edge: over them as well
     private _g0 = ([_px, _py] call earthworks_fnc_origHeight) + 0.86;
+    // (on a bank of earth he comes out on its top)
     if (_d < 3 && {(lineIntersectsObjs [[_px, _py, _g0], [_px + (_d + 0.9) * _sx, _py + (_d + 0.9) * _sy, _g0], _unit]) findIf { _x isKindOf "earthworks_up_par_base" } >= 0}) then { _d = _d + 0.75 };
     private _c = _d + 1 - cos _a;
     if (_d < 3 && {_c < _cost}) then {

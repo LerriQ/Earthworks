@@ -29,10 +29,11 @@ if (_rooms isNotEqualTo []) exitWith {
     private _n = [_a, _dir, [_cx + earthworks_arm * sin _cd, _cy + earthworks_arm * cos _cd], _rooms] call earthworks_fnc_roomPlane;
     [[_a, [_dir, _n] call earthworks_fnc_basis, [-_cx - earthworks_arm * sin _cd, -_cy - earthworks_arm * cos _cd, 0]] call earthworks_fnc_toWorld, _dir, _n]
 };
-private _far = [_a#0 + 3.6 * sin _h, _a#1 + 3.6 * cos _h];
+private _span = 3.6 max ((earthworks_pieces get _name) get "span");
+private _far = [_a#0 + _span * sin _h, _a#1 + _span * cos _h];
 _far pushBack (_far call earthworks_fnc_origHeight);
 private _u = _a vectorFromTo _far;
-private _n = [(_a#0 + _far#0) / 2, (_a#1 + _far#1) / 2, 2] call earthworks_fnc_groundNormal;
+private _n = [(_a#0 + _far#0) / 2, (_a#1 + _far#1) / 2, [2, 3.5] select (_span > 8)] call earthworks_fnc_groundNormal;
 _n = vectorNormalized (_n vectorDiff (_u vectorMultiply (_n vectorDotProduct _u)));
 private _dir = (_h + 180 - _cd + 720) mod 360;
 [[_a vectorAdd (_u vectorMultiply earthworks_arm), [_dir, _n] call earthworks_fnc_basis, [-_cx, -_cy, 0]] call earthworks_fnc_toWorld, _dir, _n]

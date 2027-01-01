@@ -12,7 +12,7 @@ createHashMapFromArray [
     ["climb", [{
         private _to = [player, getDir player] call earthworks_fnc_climbSpot;
         if (_to isEqualTo []) then { ["No room to climb out here", true] call earthworks_fnc_notify } else { [player, _to] call earthworks_fnc_climb };
-    }, _own + "{earthworks_inTrench}"]],
+    }, _own + "{earthworks_set_climb} && {earthworks_inTrench}"]],
     ["order", [{ [true] call earthworks_fnc_aiOrder },
         "_this == player && {earthworks_set_ai} && {!earthworks_aiBusy} && {!earthworks_placing} && {leader _this == _this} && {earthworks_openSites > 0} && {({alive _x && {!isPlayer _x}} count units _this) > 0}"]],
     ["stop", [{ [false] call earthworks_fnc_aiOrder }, "_this == player && {earthworks_aiBusy}"]],

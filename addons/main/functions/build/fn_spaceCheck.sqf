@@ -3,13 +3,13 @@
  * Params: [definition, origin ASL, basis, side, ignored objects, wall it is joined to]
  */
 params ["_def", "_pos", "_basis", "_side", "_ignore", "_joined"];
-if ((_def get "parts") findIf { !("CamoNet" in str (_x#0)) } < 0) exitWith { "" };       // nets go over things
+if ((_def get "parts") findIf { !("CamoNet" in str (_x#0) || {(_x#0) isEqualTo "earthworks_bush"}) } < 0) exitWith { "" };       // nets go over things, bushes anywhere
 private _friends = if (isNull _joined) then { [] } else { _joined getVariable ["earthworks_parts", []] };
 private _reason = "";
 {
     _x params ["_class", "_offset", "_pdir"];
     _class = [_class, _side] call earthworks_fnc_partClass;
-    if ("CamoNet" in _class || {_class == "CBA_BuildingPos"}) then { continue };
+    if ("CamoNet" in str (_x#0) || {_class == "CBA_BuildingPos"}) then { continue };
     ([_class] call earthworks_fnc_classInfo) params ["_h", "_min", "_max"];
     private _f = ((_basis#1) vectorMultiply cos _pdir) vectorAdd ((_basis#0) vectorMultiply sin _pdir);
     private _pb = [_f vectorCrossProduct (_basis#2), _f, _basis#2];

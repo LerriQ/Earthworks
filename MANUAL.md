@@ -17,14 +17,15 @@ map, without map edits.
 | Other versions of it | Where the wheel says "4 versions": the mouse wheel changes them, and R does the same while placing |
 | Place a blueprint | Scroll turns it, Ctrl+scroll turns finely, Shift+scroll raises it, F follows the slope, left click places, right click stops |
 | Place a trench | At a blue marker the section snaps on. Scroll steps through the free directions, F mirrors a zigzag, bay or MG position |
-| Add a net or sandbags | **Trench Upgrades** in the wheel: look at a finished section, left click. For sandbags look at the edge where they should go, F takes the other one |
+| Add a net, sandbags, an earth bank or a bridge | **Trench Upgrades** in the wheel: look at a finished section, left click. For sandbags and earth look at the edge where they should go, F takes the other one |
 | Join two trenches | **Connect Trenches** in the wheel: click one trench end, look at the other one, scroll for other ways, click |
 | Dig / build / repair | **Alt+B** next to a blueprint, or "Dig / build" in the scroll menu. Move to stop |
 | Take something down | Look at it and choose "Dismantle" |
 | Let your AI squad build | "Order squad to build" in the scroll menu (squad leader) |
 
 With ACE3 the same actions are also in the self-interaction menu (**Ctrl+Windows**) under "Earthworks".
-The scroll menu entries can then be switched off in the settings ("Show actions in the scroll menu").
+The scroll menu entries can then be switched off in the settings ("Show actions in the scroll menu"), and "Climb out of the trench" as well, if you
+have another mod for climbing.
 
 Keys can be changed in Options > Controls > Configure Addons > Earthworks.
 
@@ -51,7 +52,8 @@ trenches, a FOB, your AI squad and supply trucks. Afterwards everything stays fr
 - **Zigzag Line** places four sections with 60 degree turns in one click; repeat it at the end of the
   line. The corners stop fragments, a shell in one stretch does not sweep the whole trench.
 - Sections: trench (6 m), short trench (4 m), firing bay and MG position (8 m), covered trench, exit
-  ramp. Foxhole and vehicle pit stand alone.
+  ramp. The foxhole stands alone. The **Vehicle Pit** comes in two versions: on its own, or **behind a trench**, with a doorway to the
+  trench in front of it for crews, supplies and wounded (it starts at a node like any other section, vehicles drive in from the back).
 - Every open end gets a ramp by itself, so you can always walk in and out. Exit ramps can be added at
   any node. A closed ring has no open end: add an exit ramp, or use "Climb out of the trench" in the
   scroll menu (it lifts you over the edge you look at; not under a roof).
@@ -62,8 +64,10 @@ trenches, a FOB, your AI squad and supply trucks. Afterwards everything stays fr
 - Filling a trench in again (Dismantle) puts the ground back exactly as it was.
 - The grass stays right up to the trench, and the map's own grass grows above tunnels and hideouts, so that nothing gives them away.
   If you want a clear view over the edge, cut it: setting "Grass-free radius around trenches" (0 to 100 m).
-- Not possible: on or right next to roads, on very steep or very bumpy ground, at the waterline,
-  or through buildings.
+- Trenches can cut **roads**. The road goes on up to the edge. With a **Vehicle Bridge** (Trench Upgrades) players can drive over it. AI drivers go around
+  a trench instead. Setting "Trenches can cross roads" forbids it.
+- **Slopes** up to 33 degrees (vehicle pits 16, tunnels and hideouts 20). If it is too steep, the message says how steep it is.
+- Not possible: on bridges, on very bumpy ground, at the waterline, through or below buildings (their foundations reach deeper than our tunnels).
 
 ## Trench Upgrades
 
@@ -75,14 +79,22 @@ repaired like everything else. Before a section can be filled in, take down what
   fits the ground.
 - **Sandbag Parapet**: sandbags on one edge, with wide firing slots where people stand on the firing step (one to three per section).
   They stop rifle and 7.62 machine gun fire, not .50 cal. Each edge has its own; build it on the side that faces the enemy.
-- Corners and crossings fill themselves in as soon as the sections on both sides have the same.
+- **Earth Bank**: a solid bank of earth on one edge, 0.8 m high and held by boards. It covers your back, and people behind the trench. Nobody can shoot over it
+  from the trench, so put it on the side away from the enemy. On each edge there is either earth or sandbags.
+- **Vehicle Bridge**: planks on beams over a straight section of 5 m or more. Everything up to a tank can drive across, and soldiers walk below it. It needs the
+  whole section: no net, sandbags or earth on the same one.
+- Corners and crossings fill themselves in as soon as the sections on both sides have the same (not the bridge).
 - They fit the trench in every length, the short trench, the firing bay and the MG position (there a net, and sandbags at the back only:
-  the gun needs its field of fire). Not the covered trench, exit ramps, foxholes and vehicle pits.
-- "Climb out of the trench" also takes you over the sandbags.
+  the gun needs its field of fire). Not the covered trench, exit ramps and foxholes. Over a **vehicle pit** goes the net, 2.5 to 3 m high, open on all sides:
+  vehicles drive in below it and shoot out.
+- "Climb out of the trench" also takes you over the sandbags, and up onto the bank of earth.
 - **AI** uses the slots: when sandbags are finished, soldiers on that edge move over to them, and "Man the Trenches" puts them there.
-- **Eden Editor**: Props > Earthworks > Trench Upgrades. Drop them on a section, sandbags on the edge that faces the enemy. They become ticks in the
+- **Eden Editor**: Props > Earthworks > Trench Upgrades. Drop them on a section, sandbags and earth on the edge where they should go. They become ticks in the
   attributes of that section, where you can change them for many sections at once. The right and the left edge are seen along the direction
   of the section.
+
+**Bushes** (Structures in the wheel) hide a position from people and AI: one bush, a row, or low ones that you can shoot over. They are of a kind that suits the
+map, need no FOB and can stand anywhere, also on the bank of a trench. Nobody sees through them, bullets pass.
 
 ## Hideouts
 
@@ -194,8 +206,23 @@ switched off, whatever is ticked below; single units can still get it back with 
 compared with the role shown in the lobby and with the type of soldier; a part of the name is enough. Everybody can always
 help to dig what somebody else has placed.
 
+**Who can build what** - a rule of its own for every segment of the wheel: "As above", "Engineers", "Everybody" or "Nobody". For example sandbags for everybody and
+emplacements only for engineers: then everyone can open the wheel, and sees only what is meant for them. "Nobody" takes a segment out of the wheel. Single things go
+into "Leave out of the wheel", by the name the wheel shows: `Mortar Pit, AA Missile`.
+
+**Limits per FOB** - things of the same kind count together: every position with a machine gun is a machine gun, whether nest, bunker or HESCO. You set how many
+machine guns (4), grenade launchers (2), AT missiles (2), AA missiles (1) and mortars (2) a FOB can have, 0 = no limit. "Everything else" multiplies the other limits.
+
+**Weapons and looks** - which weapon is built: the class name of any static weapon, one for all or three for BLUFOR, OPFOR and Independent
+(`RHS_M2StaticMG_D, rhs_KORD_high_MSV, I_HMG_01_high_F`). Empty = Arma's own. "Other objects" puts anything in the place of anything else, for another era or
+climate: `Land_BagFence_Long_F = Land_BagFence_01_long_green_F`. A class that does not exist is ignored and named in the log file.
+
+**Ammo crate** - how many magazines, rockets and grenades count as fully stocked, and what else it hands out: `ACE_fieldDressing : 10, SmokeShellGreen : 1`.
+
 **Rules, FOB, Visuals** - placement reach, build speed, engineer bonus, refunds, AI builders, protection against shells, FOB
 radius and spacing, truck load, saving in Antistasi campaigns, the radius without grass (0 = none is cut), grass on dug ground and whether that ground is blended into the terrain.
+
+**Menus** - the entries in the scroll menu, and "Climb out of the trench" in both menus. Everybody decides that alone, unless the server sets it for all.
 
 **Unfinished work** - three switches for a cleaner screen: the yellow outlines, the name and progress that float above it, and the progress bar
 while digging. Everybody decides that alone, unless the server sets it for all.
@@ -208,6 +235,12 @@ In `cba_settings.sqf` the most important ones are called:
     force earthworks_set_roleMedic = true;
     force earthworks_set_roleExplosive = true;
     force earthworks_set_roleNames = "Autorifleman, Team Leader";
+    force earthworks_who_Sandbags = 2;                        // 0 as above, 1 engineers, 2 everybody, 3 nobody. Also _Trenches, _Pits, _Hideouts, _Upgrades,
+    force earthworks_who_Emplacements = 1;                    //   _Hesco, _Obstacles, _Structures, _Support
+    force earthworks_set_leaveOut = "Mortar Pit, AA Missile"; // not in the wheel at all
+    force earthworks_set_gunMG = "RHS_M2StaticMG_D";          // also gunGMG, gunAT, gunAA, gunMortar
+    force earthworks_set_limMG = 6;                           // machine guns per FOB. Also limGMG, limAT, limAA, limMortar
+    force earthworks_set_ammoRifle = 10;                      // also ammoMG, ammoPistol, ammoLauncher, ammoFrag, ammoSmoke
     force earthworks_set_grassRadius = 0;                     // metres without grass around trenches
     force force earthworks_set_outline = false;               // no outlines, for all players
     force force earthworks_set_label = false;                 // no name and progress above unfinished work
@@ -216,7 +249,7 @@ In `cba_settings.sqf` the most important ones are called:
 ## Antistasi campaigns
 
 Everything that is built or begun is saved whenever Antistasi saves the campaign, and is there again when it is loaded: trenches, tunnels, hideouts,
-nets, sandbags, emplacements, FOBs with their supplies, also what is only half dug. It works with **Antistasi Ultimate** and with the **community
+nets, sandbags, bridges, bushes, emplacements, FOBs with their supplies, also what is only half dug. It works with **Antistasi Ultimate** and with the **community
 version**, on dedicated servers and when you host yourself. A copied campaign takes its buildings along.
 
 - Nothing has to be set up. The switch is **Rules > Save buildings in Antistasi campaigns** in the addon options.
@@ -335,6 +368,22 @@ places for tripod weapons stay free.
   `earthworks_trench_*` objects): corners and junctions now form by themselves at the nodes.
 - Trench sections are placed with `earthworks_srvRun`; positions come from `earthworks_fnc_trenchPlan`.
 - The setting `earthworks_set_grass` no longer exists.
+
+### New in version 3.6
+
+Almost everything here was asked for in the Workshop comments.
+
+- **Your own weapons and limits:** settings for which machine gun, grenade launcher, missile and mortar is built, how many of each kind a FOB can have, who can build
+  what, what the wheel leaves out, and when somebody is fully stocked at the ammo crate. All positions with the same kind of weapon share one limit now: 4 machine
+  guns, 2 grenade launchers, 2 AT missiles, 1 AA missile, 2 mortars.
+- **Vehicle Bridge** over a trench, and **trenches through roads**.
+- **Earth Bank:** solid cover for your back and for people behind the trench.
+- **Net over the Vehicle Pit**, and a **Vehicle Pit behind a trench** with a doorway between both.
+- **Bushes** that suit the map: one, a row, or low ones to shoot over.
+- **Steeper ground:** trenches, foxholes, sandbags and obstacles up to 33 degrees (25 before), hideouts 20 (15), vehicle pits 16 (12). On very steep ground the grass no
+  longer reaches through the trench wall.
+- "Climb out of the trench" can be switched off.
+- **Command Post** (Structures): whiteboard, laptop and radio face the people at the table.
 
 ### New in version 3.5
 

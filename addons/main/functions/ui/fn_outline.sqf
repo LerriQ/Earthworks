@@ -9,7 +9,7 @@ if ((_def get "type") == "upgrade") exitWith {      // a frame around the net or
     if (_class == "") exitWith { [] };
     private _b = [_dir + _turn, _up] call earthworks_fnc_basis;
     ([_class] call earthworks_fnc_classInfo) params ["", "_min", "_max"];
-    if ("_par_" in _class) then { _min set [0, 1.15] } else { _min set [2, 0.75] };
+    if ("_par_" in _class || {"_bank_" in _class}) then { _min set [0, 1.15] } else { if ("_net_" in _class) then { _min set [2, [0.75, 2.2] select ("vehicle" in _class)] } };
     private _c = [[_min#2 max 0.2, 0], [_max#2, 1]] apply { private _z = _x#0; [[_min#0, _min#1], [_max#0, _min#1], [_max#0, _max#1], [_min#0, _max#1]] apply { [_pos, _b, [_x#0, _x#1, _z]] call earthworks_fnc_toWorld } };
     private _l = [];
     for "_i" from 0 to 3 do { private _j = (_i + 1) mod 4; { _l pushBack _x } forEach [[_c#0#_i, _c#0#_j], [_c#1#_i, _c#1#_j], [_c#0#_i, _c#1#_i]] };

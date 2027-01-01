@@ -6,7 +6,7 @@
  *         an end with the heading -1 only names the node the piece belongs to (ramps)
  */
 params ["_name", "_pos", "_dir", "_up", "_ends", "_maxSlope", ["_ignore", []], ["_joins", []]];
-if ((_up#2) < cos _maxSlope) exitWith { "Too steep" };
+if ((_up#2) < cos _maxSlope) exitWith { format ["Too steep: %1 degrees, %2 at most", ceil acos (_up#2), _maxSlope] };
 private _piece = earthworks_pieces get _name;
 if (_ends isEqualTo [] && {(_piece get "connectors") isNotEqualTo []}) exitWith {
     ["Start at a Tunnel Entrance or another tunnel", ["Aim at the node of a trench", "Aim at the node of a trench or a tunnel"] select ("below" in _piece)] select (0 in (_piece get "levels"))
@@ -143,9 +143,9 @@ private _step = earthworks_cellSize * 0.75;
     // the logs of a hideout lie 0.25 m below the plane: they must not come out of the ground
     if (abs (_g - _plane) > 0.55 || {_room && {_g - _plane < -0.2}}) exitWith { _reason = "Ground too uneven" };
     if (_g - _depth < 0.6) exitWith { _reason = "Too close to the water level" };
-    if (isOnRoad [_px, _py, 0]
-        || {isOnRoad [_px + _step, _py, 0]} || {isOnRoad [_px - _step, _py, 0]}
-        || {isOnRoad [_px, _py + _step, 0]} || {isOnRoad [_px, _py - _step, 0]}) exitWith { _reason = "Too close to a road" };
+    private _road = [[0, 0], [_step, 0], [-_step, 0], [0, _step], [0, -_step]] findIf { isOnRoad [_px + (_x#0), _py + (_x#1), 0] };
+    if (_road >= 0 && {!earthworks_set_roads}) exitWith { _reason = "Too close to a road" };
+    if (_road >= 0 && {([_px, _py] nearRoads 30) findIf { (getRoadInfo _x)#8 && {_x distance2D [_px, _py] < 25} } >= 0}) exitWith { _reason = "Too close to a bridge" };
     private _hits = lineIntersectsSurfaces [[_px, _py, _g + 2.2], [_px, _py, _g + 0.05], objNull, objNull, true, 4, "GEOM", "NONE"];
     {
         private _o = _x#2;

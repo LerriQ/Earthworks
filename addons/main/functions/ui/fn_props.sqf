@@ -24,8 +24,10 @@ private _have = earthworks_deco apply { _x#0 };
         private _def = earthworks_defs getOrDefault [_root getVariable ["earthworks_def", ""], createHashMap];
         private _props = (_def getOrDefault ["props", []]) + ((earthworks_pieces getOrDefault [_def getOrDefault ["piece", ""], createHashMap]) getOrDefault ["props", []]);
         private _pose = _root getVariable ["earthworks_pose", []];
-        if (_props isEqualTo [] || {_pose isEqualTo []}) then { continue };
+        private _plants = _def getOrDefault ["plants", []];
+        if ((_props isEqualTo [] && {_plants isEqualTo []}) || {_pose isEqualTo []}) then { continue };
         _pose params ["_pos", "_dir", "_up"];
+        if (_plants isNotEqualTo []) then { earthworks_deco pushBack [_root, ([_def, _pos, _dir, _up, _root] call earthworks_fnc_plantSite) apply { _x#0 }]; continue };
         private _basis = [_dir, _up] call earthworks_fnc_basis;
         earthworks_deco pushBack [_root, _props apply {
             _x params ["_class", "_offset", "_pdir", ["_pitch", 0], ["_tag", 0], ["_size", 1], ["_mat", ""]];

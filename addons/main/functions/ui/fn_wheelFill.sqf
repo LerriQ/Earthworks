@@ -11,6 +11,7 @@ private _fob = [getPosWorld player, _side] call earthworks_fnc_nearFob;
 if (_cat == "") then {
     {
         _x params ["_id", "_name", "_icon", "_desc", "_list"];
+        if (earthworks_whoSet && {(_list findIf { [player, _x] call earthworks_fnc_mayBuild }) < 0}) then { continue };
         _items pushBack [_name, format ["z\earthworks\addons\main\data\icons\%1_ca.paa", _icon], _name, _desc, "", ["cat", _id], ""];
     } forEach earthworks_cats;
 } else {
@@ -18,6 +19,13 @@ if (_cat == "") then {
     private _ids = +(_entry#5);          // [name, [ids], [versions]]
     // without FOBs a radio is good for nothing
     if (earthworks_set_simple) then { _ids = _ids select { ((earthworks_defs get (_x#1#0)) get "onBuilt") != "earthworks_fnc_fobBuilt" } };
+    if (earthworks_whoSet) then {        // settings: only what this player may build
+        _ids = (_ids apply {
+            _x params ["_label", "_same", "_names"];
+            private _may = []; { if ([player, _x] call earthworks_fnc_mayBuild) then { _may pushBack _forEachIndex } } forEach _same;
+            [_label, _may apply { _same#_x }, _may apply { _names#_x }]
+        }) select { (_x#1) isNotEqualTo [] };
+    };
     private _all = count _ids;
     private _page = _d getVariable "earthworks_page";
     private _max = 10;
@@ -29,7 +37,7 @@ if (_cat == "") then {
     {
         _x params ["_label", "_same", "_names"];
         private _count = count _same;
-        private _ver = (earthworks_wheelVer getOrDefault [_same#0, 0]) min (_count - 1);
+        private _ver = 0 max (_same find (earthworks_wheelVer getOrDefault [(earthworks_versions getOrDefault [_same#0, ["", _same]])#1#0, ""]));
         private _thing = _same#_ver;
         private _def = earthworks_defs get _thing;
         private _problem = [_def, getPosWorld player, _side] call earthworks_fnc_checkRules;
@@ -51,7 +59,10 @@ if (_cat == "") then {
         if (!earthworks_set_simple && !earthworks_set_infinite) then { _facts pushBack (["Free", format ["Cost %1", _def get "cost"]] select ((_def get "cost") > 0)) };
         private _secs = (_def get "work") / earthworks_set_speed / ([1, earthworks_set_engineer] select ([player] call earthworks_fnc_isEngineer));
         _facts pushBack format ["%1 s for you", ceil _secs];
-        if (!earthworks_set_simple && {(_def get "limit") > 0}) then { _facts pushBack format ["Max %1 per FOB", _def get "limit"] };
+        if (!earthworks_set_simple) then {
+            ([_def, _fob] call earthworks_fnc_limit) params ["_limit", "_have"];
+            if (_limit > 0) then { _facts pushBack (if (isNull _fob) then { format ["Max %1 %2per FOB", _limit, _def get "kinName"] } else { format ["%1 of %2 %3here", _have, _limit, _def get "kinName"] }) };
+        };
         private _title = _def get "name";
         _info = _info + "<br/><t color='#f0c060'>" + (_facts joinString "   ") + "</t>";
         if (_count > 1) then {

@@ -149,17 +149,18 @@ private _up = if (earthworks_pl get "level" || !_onGround) then { [0, 0, 1] } el
 private _pos = _aim vectorAdd [0, 0, earthworks_pl get "lift"];
 private _basis = [_dir, _up] call earthworks_fnc_basis;
 {
-    _x params ["_o", "_offset", "_pdir", "_h"];
+    _x params ["_o", "_offset", "_pdir", "_h", ["_size", 1]];
     private _f = ((_basis#1) vectorMultiply cos _pdir) vectorAdd ((_basis#0) vectorMultiply sin _pdir);
     _o setVectorDirAndUp [_f, _up];
     _o setPosWorld ([_pos, _basis, _offset vectorAdd [0, 0, _h]] call earthworks_fnc_toWorld);
+    if (_size != 1) then { _o setObjectScale _size };
 } forEach _ghosts;
 earthworks_pl set ["pose", [_pos, _dir, _up]];
 
 if (_now - (earthworks_pl get "checked") > 0.12) then {
     earthworks_pl set ["checked", _now];
     private _r = [_def, _pos, side group _unit] call earthworks_fnc_checkRules;
-    if (_r == "" && {_onGround} && {(_n#2) < cos (_def get "maxSlope")}) then { _r = "Too steep" };
+    if (_r == "" && {_onGround} && {(_n#2) < cos (_def get "maxSlope")}) then { _r = format ["Too steep: %1 degrees, %2 at most", ceil acos (_n#2), _def get "maxSlope"] };
     if (_r == "" && {_pos#2 < 0.1}) then { _r = "Not in water" };
     if (_r == "" && {[_def, _pos, _radius, _joined] call earthworks_fnc_siteOverlap}) then { _r = "Overlaps another structure" };
     if (_r == "") then { _r = [_def, _pos, _basis, side group _unit, _objs + [_unit], _joined] call earthworks_fnc_spaceCheck };

@@ -19,6 +19,7 @@ earthworks_grassTouch = createHashMap;   // terrain vertices to touch, so that g
 // the map's own plants on our ground, see earthworks_fnc_grassPlant
 earthworks_plants = createHashMap;       // tile -> [plants, tile object]
 earthworks_plantNo = 0;
+earthworks_plantOver = [];               // bridges and banks of earth nearby: nothing grows through them
 earthworks_plantMuch = -1;
 earthworks_plantRound = [];              // [distance, cell] still to be looked at, the nearest last
 earthworks_plantNext = 0;

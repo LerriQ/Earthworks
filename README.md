@@ -21,7 +21,7 @@ Your report helps most with three things: **what you did, what happened, and whi
 | | |
 |---|---|
 | ![Dig together](pictures/dig.jpg) | **Dig together.** Open the build wheel with Ctrl+B, place a blueprint and dig it with your squad. |
-| ![Nets and sandbags](pictures/nets.jpg) | **Trenches that snap together,** with firing steps, MG positions, camouflage nets and sandbags. |
+| ![Nets and sandbags](pictures/nets.jpg) | **Trenches that snap together,** with firing steps, MG positions, camouflage nets, sandbags, earth banks and bridges for vehicles. |
 | ![Tunnels](pictures/tunnels.jpg) | **Tunnels and underground rooms:** shelters, an aid dugout, a large bunker and a command post. |
 | ![FOB](pictures/fob.jpg) | **FOBs with supplies,** HESCO, gun positions, obstacles and a spawn point. More than 80 things to build. |
 | ![Zeus and Eden Editor](pictures/zeus.jpg) | **Made for Zeus and the Eden Editor.** AI soldiers walk into trenches, spread out and fight from the edge. |

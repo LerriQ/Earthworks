@@ -24,6 +24,10 @@ private _out = [];
         private _up = earthworks_ups getOrDefault [_name, createHashMap];
         { if (_x) then { _rows append ((_up getOrDefault [["slotsR", "slotsL"] select _forEachIndex, []]) apply { [_x#0, _x#1, _x#1, _x#2, true] }) } } forEach _par;
     };
+    // nobody shoots over a bank of earth, or from below a bridge
+    private _bank = _root getVariable ["earthworks_bank", [false, false]];
+    if (true in _bank) then { _rows = _rows select { !(_bank select ([1, 0] select ((_x#0) > 0))) } };
+    if (_root getVariable ["earthworks_bridge", false]) then { _rows = [] };
     if (_rows isEqualTo []) then { continue };
     (_root getVariable "earthworks_pose") params ["_pos", "_dir", "_up"];
     private _basis = [_dir, _up] call earthworks_fnc_basis;

@@ -71,6 +71,7 @@ class CfgVehicles
 	class earthworks_trench_end: earthworks_trench_base{model="\z\earthworks\addons\trenches\models\trench_end.p3d";};
 	class earthworks_trench_foxhole: earthworks_trench_base{model="\z\earthworks\addons\trenches\models\trench_foxhole.p3d";};
 	class earthworks_trench_vehicle: earthworks_trench_base{model="\z\earthworks\addons\trenches\models\trench_vehicle.p3d";};
+	class earthworks_trench_vehicleT: earthworks_trench_vehicle{model="\z\earthworks\addons\trenches\models\trench_vehicleT.p3d";};
 	class earthworks_trench_hub180: earthworks_trench_base{model="\z\earthworks\addons\trenches\models\trench_hub180.p3d";};
 	class earthworks_trench_hub150: earthworks_trench_base{model="\z\earthworks\addons\trenches\models\trench_hub150.p3d";};
 	class earthworks_trench_hub120: earthworks_trench_base{model="\z\earthworks\addons\trenches\models\trench_hub120.p3d";};
@@ -84,6 +85,11 @@ class CfgVehicles
 	class earthworks_up_base: earthworks_model_base{displayName="Trench upgrade";hiddenSelections[]={};hiddenSelectionsTextures[]={};};
 	class earthworks_up_net_base: earthworks_up_base{displayName="Trench net";hiddenSelections[]={"camo"};hiddenSelectionsTextures[]={"z\earthworks\addons\trenches\data\earthworks_net_ca.paa"};};
 	class earthworks_up_par_base: earthworks_up_base{displayName="Sandbag parapet";armor=1000;};
+	// (the second texture is the earth, as on the trenches: earthworks_fnc_soilTexture)
+	class earthworks_up_bank_base: earthworks_up_base{displayName="Earth bank";armor=3000;class EventHandlers{class earthworks_heat{init="if (!isNil 'earthworks_heatModels') then { earthworks_heatModels pushBackUnique (_this select 0) };";};};hiddenSelections[]={"camo","soil"};hiddenSelectionsTextures[]={"","#(argb,8,8,3)color(0.3,0.265,0.22,1.0,CO)"};};
+	class earthworks_up_bridge_base: earthworks_up_base{displayName="Vehicle bridge";armor=3000;class EventHandlers{class earthworks_heat{init="if (!isNil 'earthworks_heatModels') then { earthworks_heatModels pushBackUnique (_this select 0) };";};};hiddenSelections[]={"camo","soil"};hiddenSelectionsTextures[]={"","#(argb,8,8,3)color(0.3,0.265,0.22,1.0,CO)"};};
+	// (the plant itself: plants[] in buildables.hpp, earthworks_fnc_plant)
+	class earthworks_bush: earthworks_model_base{displayName="Bush";model="\z\earthworks\addons\trenches\models\up_bush.p3d";hiddenSelections[]={};hiddenSelectionsTextures[]={};armor=200;};
 	#include "upgrade_models.hpp"
 	#include "trench_lengths.hpp"
 	#include "tunnel_models.hpp"
