@@ -1,10 +1,15 @@
 /*
  * earthworks_fnc_placeKey  (client) - Escape cancels. F switches between level and slope, trench pieces
- * that are not the same on both sides are turned around
+ * that are not the same on both sides are turned around. R takes another version (earthworks_fnc_placeVersion)
  */
 params ["", "_key"];
 if (!earthworks_placing) exitWith { false };
 if (_key == 0x01) exitWith { call earthworks_fnc_placeEnd; true };
+if (_key == 0x13 && {((earthworks_pl get "def") get "id") in earthworks_versions}) exitWith {       // R: other version
+    // (not inside the event handler that goes away with it)
+    [{ call earthworks_fnc_placeVersion }] call CBA_fnc_execNextFrame;
+    true
+};
 if (_key == 0x21) exitWith {
     private _twin = (earthworks_pl get "def") get "mirror";
     if (_twin != "") exitWith {         // hideouts: the twin with the room on the other side

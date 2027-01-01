@@ -15,9 +15,9 @@ if (_cat == "") then {
     } forEach earthworks_cats;
 } else {
     private _entry = earthworks_cats select (earthworks_cats findIf { (_x#0) == _cat });
-    private _ids = +(_entry#4);
+    private _ids = +(_entry#5);          // [name, [ids], [versions]]
     // without FOBs a radio is good for nothing
-    if (earthworks_set_simple) then { _ids = _ids select { ((earthworks_defs get _x) get "onBuilt") != "earthworks_fnc_fobBuilt" } };
+    if (earthworks_set_simple) then { _ids = _ids select { ((earthworks_defs get (_x#1#0)) get "onBuilt") != "earthworks_fnc_fobBuilt" } };
     private _all = count _ids;
     private _page = _d getVariable "earthworks_page";
     private _max = 10;
@@ -27,7 +27,11 @@ if (_cat == "") then {
         _ids = _ids select [_page * 9, 9];
     };
     {
-        private _def = earthworks_defs get _x;
+        _x params ["_label", "_same", "_names"];
+        private _count = count _same;
+        private _ver = (earthworks_wheelVer getOrDefault [_same#0, 0]) min (_count - 1);
+        private _thing = _same#_ver;
+        private _def = earthworks_defs get _thing;
         private _problem = [_def, getPosWorld player, _side] call earthworks_fnc_checkRules;
         private _pic = "";
         if ((_def get "type") == "trench") then {
@@ -38,7 +42,7 @@ if (_cat == "") then {
             private _cls = [(_parts select (_show max 0))#0, _side] call earthworks_fnc_partClass;
             _pic = getText (configFile >> "CfgVehicles" >> _cls >> "editorPreview");
             // layouts of many parts have a picture of their own
-            private _own = format ["z\earthworks\addons\main\data\buildables\%1.jpg", _x];
+            private _own = format ["z\earthworks\addons\main\data\buildables\%1.jpg", _thing];
             if (fileExists _own) then { _pic = _own };
             if (_pic == "" || {!fileExists _pic}) then { _pic = format ["z\earthworks\addons\main\data\icons\%1_ca.paa", _entry#2] };
         };
@@ -48,7 +52,14 @@ if (_cat == "") then {
         private _secs = (_def get "work") / earthworks_set_speed / ([1, earthworks_set_engineer] select ([player] call earthworks_fnc_isEngineer));
         _facts pushBack format ["%1 s for you", ceil _secs];
         if (!earthworks_set_simple && {(_def get "limit") > 0}) then { _facts pushBack format ["Max %1 per FOB", _def get "limit"] };
-        _items pushBack [_def get "name", _pic, _def get "name", _info + "<br/><t color='#f0c060'>" + (_facts joinString "   ") + "</t>", _problem, ["item", _x], _pic];
+        private _title = _def get "name";
+        _info = _info + "<br/><t color='#f0c060'>" + (_facts joinString "   ") + "</t>";
+        if (_count > 1) then {
+            _title = format ["%1: %2", _label, _names#_ver];
+            _info = _info + format ["<br/><t color='#a8d0ff'>Scroll: version %1 of %2</t>", _ver + 1, _count];
+            _label = format ["%1<br/><t size='%3' color='#a8d0ff'>%2 versions</t>", _label, _count, 0.55 max (0.85 min (7 / (3 max (12 min (count _ids)))))];
+        } else { _label = _title };
+        _items pushBack [_label, _pic, _title, _info, _problem, ["item", _thing, _same], _pic];
     } forEach _ids;
     if (_all > _max) then {
         _items pushBack ["More...", format ["z\earthworks\addons\main\data\icons\%1_ca.paa", _entry#2], "More", "Next page", "", ["page"], ""];
@@ -60,7 +71,7 @@ private _size = 0.80 * safeZoneH / _py;             // wheel diameter in pixels
 private _cx = safeZoneX + safeZoneW / 2; private _cy = safeZoneY + safeZoneH / 2;
 private _ctrls = []; private _wedges = [];
 private _rect = { params ["_c", "_x", "_y", "_w", "_h"]; _c ctrlSetPosition [_cx + (_x - _w / 2) * _px, _cy + (_y - _h / 2) * _py, _w * _px, _h * _py]; _c ctrlCommit 0 };
-private _wn = 3 max (12 min _n);
+private _wn = 2 max (12 min _n);
 for "_i" from 0 to (_n - 1) do {
     private _w = _d ctrlCreate ["earthworks_picture", -1];
     _w ctrlSetText format ["z\earthworks\addons\main\data\wheel\wedge%1_ca.paa", _wn];
@@ -102,5 +113,5 @@ private _status = if (earthworks_set_simple) then { "Simple building: everything
     if (isNull _fob) then { "No FOB here. Trenches always work; place a FOB Radio (Support) for the rest." }
     else { format ["FOB supplies: %1", if (earthworks_set_infinite) then { "unlimited" } else { round (_fob getVariable ["earthworks_supply", 0]) }] }
 };
-(_d displayCtrl 10) ctrlSetStructuredText parseText format ["<t align='center' shadow='2'>%1<br/><t size='0.8' color='#c0c0c0'>LMB: select   |   RMB: %2   |   1-9: quick select</t></t>", _status, ["back", "close"] select (_cat == "")];
+(_d displayCtrl 10) ctrlSetStructuredText parseText format ["<t align='center' shadow='2'>%1<br/><t size='0.8' color='#c0c0c0'>LMB: select   |   RMB: %2   |   1-9: quick select%3</t></t>", _status, ["back", "close"] select (_cat == ""), ["", "   |   Scroll: other version"] select (_items findIf { count ((_x#5) param [2, []]) > 1 } >= 0)];
 [_d] call earthworks_fnc_wheelFrame;

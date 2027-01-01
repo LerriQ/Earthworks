@@ -14,6 +14,7 @@ map, without map edits.
 |---|---|
 | Open the build wheel | **Ctrl+B**, or "Build wheel" in the scroll menu (engineers only by default, the server can allow more roles) |
 | Pick something | Left click or 1-9. Right click goes back |
+| Other versions of it | Where the wheel says "4 versions": the mouse wheel changes them, and R does the same while placing |
 | Place a blueprint | Scroll turns it, Ctrl+scroll turns finely, Shift+scroll raises it, F follows the slope, left click places, right click stops |
 | Place a trench | At a blue marker the section snaps on. Scroll steps through the free directions, F mirrors a zigzag, bay or MG position |
 | Add a net or sandbags | **Trench Upgrades** in the wheel: look at a finished section, left click. For sandbags look at the edge where they should go, F takes the other one |
@@ -165,10 +166,9 @@ Nobody respawns in a hideout. After dying you respawn at your HQ, rearm, and tra
 5. The **HAB** is a respawn point. It is blocked while two or more enemies are within 30 m.
    The mission needs respawn on a custom position with the respawn position menu enabled.
 
-New positions: **Firing Positions** (prone and covered positions, observation post, firing line,
-strongpoint, sniper hide, MG bunker), **HESCO Positions** (MG, GMG, AT and mortar positions, bunker,
-blast shelter, corner tower, entry control point, vehicle and ammo revetments), wire, chicane, blast
-wall, command post and aid station (an ACE medical facility). Garrison tools (LAMBS, Zeus Enhanced)
+Ready-made positions: under **Sandbags** (prone and covered positions, firing line, strongpoint, sniper hide, MG bunker), under **HESCO** (MG,
+GMG, AT and mortar positions, bunker, blast shelter, towers, entry control point, revetments), the observation post, command post and aid station (an
+ACE medical facility) under **Structures**. Garrison tools (LAMBS, Zeus Enhanced)
 find the places for soldiers in them. AI fight best with a stance set to standing or crouched.
 
 Dismantling returns 80% of the supplies. Enemies can dig your structures down too.
@@ -327,6 +327,7 @@ places for tripod weapons stay free.
 - Let any vehicle haul supplies: `_vehicle setVariable ["earthworks_isTruck", true, true];`
 - New buildables: add classes to `CfgEarthworks >> Buildables` in your own addon. See
   the classes there in the Config Viewer of the game for every field.
+  They appear at the end of their category. `CfgEarthworks >> Wheel` says what the wheel shows, a category of your own gets a segment of its own.
 
 ### Changes from version 1.1 that matter for missions
 
@@ -353,17 +354,17 @@ places for tripod weapons stay free.
 - 3.5.2: **AI on the roof of a hideout:** squads that came from behind it often walked about on top instead of going in.
 - 3.5.2: **Man the Trenches** sends every third man into the tunnels and hideouts of the trench system. New choice in the window: trenches only,
   tunnels as well, tunnels only.
+- 3.5.3: **tidier build wheel:** 10 categories and 62 entries instead of 11 and 84. Things that only differ a little share one segment: change the version with
+  the mouse wheel in the build wheel, or with R while placing. Foxhole and Vehicle Pit are under **Pits**, firing positions under **Sandbags**, HESCO positions under **HESCO**.
 - 3.5.3: **vehicles in pits:** vehicles and crates that were placed on dug ground in the editor are set down on the floor, clear of the walls. Until
   now some of them were thrown out of their pit or wrecked when the scenario started.
 - 3.5.3: **thermal sights:** dug ground no longer glows by day. It looks as cool as the ground around it.
 - 3.5.3: **nobody can build:** new choice for "Who can use the build wheel".
-- 3.5.4: **grass that stops bullets:** on Sahrani and Rahmadi (CUP Terrains) the grass beside trenches stopped bullets and hid the enemy from soldiers
+- 3.5.3: **grass that stops bullets:** on Sahrani and Rahmadi (CUP Terrains) the grass beside trenches stopped bullets and hid the enemy from soldiers
   in the trench. It is made of other plants there now, and plants that stop bullets are never used on any map.
-- 3.5.5: **filling in a trench:** vehicles, crates, bodies and dropped weapons in it come up with the ground. Until now they stayed in the earth.
-- 3.5.5: **vehicles in pits (3.5.3):** a vehicle that was placed in a pit in the editor with a player at the wheel could not be damaged any more after
-  that player had left the game.
-- 3.5.5: **Zeus:** if the invisible centre of a section is deleted, the section goes cleanly. Until now its hole stayed for good.
-- 3.5.5: **savegames:** after loading one in a freshly started game, blueprints further away can be dug at once.
+- 3.5.3: **filling in a trench:** vehicles, crates, bodies and dropped weapons in it come up with the ground. Until now they stayed in the earth.
+- 3.5.3: **Zeus:** if the invisible centre of a section is deleted, the section goes cleanly. Until now its hole stayed for good.
+- 3.5.3: **savegames:** after loading one in a freshly started game, blueprints further away can be dug at once.
 
 ### New in version 3.4
 

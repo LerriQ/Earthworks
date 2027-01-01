@@ -9,6 +9,11 @@ _d displayAddEventHandler ["MouseButtonDown", {
     [_d, _button] call earthworks_fnc_wheelClick;
     true
 }];
+// what has several versions: the mouse wheel changes them
+_d displayAddEventHandler ["MouseZChanged", {
+    _this call earthworks_fnc_wheelScroll;
+    true
+}];
 _d displayAddEventHandler ["KeyDown", {
     params ["_d", "_key"];
     if (_key == 0x01 || {_key == 0x0E}) exitWith { [_d, 1] call earthworks_fnc_wheelClick; true };       // Esc, Backspace

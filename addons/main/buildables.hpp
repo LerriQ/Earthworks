@@ -26,6 +26,61 @@ class Categories
     class Structures   { name = "Structures";   icon = "bunker";   desc = "Bunkers, towers and camouflage."; };
     class Support      { name = "Support";      icon = "support";  desc = "FOB radio, spawn point, ammo and repairs."; };
 };
+// What the build wheel shows. entries[] = id, or {name, {ids}, {what the versions are called}}: things that only differ a little share one segment, the
+// player changes the version with the mouse wheel in the build wheel or with R while placing (earthworks_fnc_placeVersion).
+// takes[] = categories from above: what other addons add to them comes at the end here. A category nobody takes gets a segment of its own.
+// Not more than 10 entries each, otherwise there is a second page. The categories above stay what they were: snapping, the editor and other addons use them
+class Wheel
+{
+    class Trenches
+    {
+        name = "Trenches"; icon = "trench"; desc = "Dug by hand. No supplies and no FOB needed. Sections join at nodes."; takes[] = {"Trenches"};
+        entries[] = {{"Trench", {"TrenchStraight", "TrenchShort"}, {"6 m", "4 m"}}, "TrenchConnect", "TrenchZigzag", "TrenchBay", "TrenchGun", "TrenchCovered", "TrenchExit"};
+    };
+    class Pits
+    {
+        name = "Pits"; icon = "pit"; desc = "Single holes for two men or a vehicle. No supplies and no FOB needed."; takes[] = {};
+        entries[] = {"TrenchFoxhole", "TrenchVehicle"};
+    };
+    class Hideouts
+    {
+        name = "Underground"; icon = "hideout"; desc = "Rooms and tunnels under the ground, hardly visible from above. They start at a trench."; takes[] = {"Hideouts"};
+        entries[] = {"HideDugout", "HideShelter", "HideCommand", "HideStore", "HideBunker", "TunnelEntrance", {"Tunnel", {"TunnelStraight", "TunnelShort"}, {"6 m", "4 m"}}, "TunnelConnect"};
+    };
+    class Upgrades
+    {
+        name = "Trench Upgrades"; icon = "upgrade"; desc = "Added to a finished trench, section by section. They cost nothing but time."; takes[] = {"Upgrades"};
+        entries[] = {"UpNet", "UpParapet"};
+    };
+    class Sandbags
+    {
+        name = "Sandbags"; icon = "sandbag"; desc = "Walls, and ready-made positions for riflemen and machine guns."; takes[] = {"Sandbags", "Positions"};
+        entries[] = {{"Low Wall", {"SandbagLong", "SandbagShort", "SandbagRound", "SandbagCorner"}, {"Long", "Short", "Curved", "Corner"}}, {"Tall Wall", {"SandbagTall", "SandbagHole", "SandbagHalf"}, {"Closed", "Firing port", "Half height"}},
+            "SandbagPosition", "PosProne", "PosCovered", "PosLine", "PosRing", "PosCamo", "PosSniper", "PosMG"};
+    };
+    class Hesco
+    {
+        name = "HESCO"; icon = "hesco"; desc = "Heavy barriers that stop almost anything, and positions, bunkers and gates built from them."; takes[] = {"Hesco", "HescoPos"};
+        entries[] = {{"Blocks", {"Hesco1", "Hesco3", "Hesco5"}, {"1 block", "3 blocks", "5 blocks"}}, "HescoBig", {"Rampart", {"HescoWalk", "HescoCorner"}, {"Straight", "Corner"}}, {"Tower", {"HescoTower", "HescoCornerPost"}, {"Watchtower", "Corner tower"}},
+            {"Weapon Position", {"HescoMG", "HescoGMG", "HescoAT", "HescoMortar"}, {"MG", "Grenade launcher", "AT missile", "Mortar"}}, "HescoBunker", "HescoShelter", "HescoGate", {"Revetment", {"HescoVehicle", "HescoAmmo"}, {"Vehicle", "Ammo"}}};
+    };
+    class Emplacements
+    {
+        name = "Emplacements"; icon = "weapon"; desc = "Crewed weapons behind sandbags."; takes[] = {"Emplacements"};
+        entries[] = {{"Machine Gun", {"NestHMG", "GunHMG"}, {"Nest", "No cover"}}, "NestGMG", "NestAT", "NestAA", "MortarPit"};
+    };
+    class Obstacles
+    {
+        name = "Obstacles"; icon = "obstacle"; desc = "Slow down infantry and vehicles."; takes[] = {"Obstacles"};
+        entries[] = {{"Wire", {"Razorwire", "RazorFence", "LowWire", "TripleWire"}, {"Razor wire", "Fence", "Low wire", "Triple concertina"}}, "Hedgehog", {"Dragon's Teeth", {"DragonTeeth", "DragonTooth"}, {"Row", "Single"}}, "JunkBarricade", "Chicane", "ConcreteWall"};
+    };
+    class Structures
+    {
+        name = "Structures"; icon = "bunker"; desc = "Bunkers, towers and camouflage."; takes[] = {"Structures"};
+        entries[] = {{"Bunker", {"BunkerSmall", "BunkerLarge"}, {"Small", "Large"}}, "BunkerTower", "PatrolTower", "PosLookout", {"Camo Net", {"CamoNet", "CamoOpen"}, {"Closed", "Open"}}, "CamoVehicle", "CommandPost", "AidStation", "WorkLight"};
+    };
+    class Support { name = "Support"; icon = "support"; desc = "FOB radio, spawn point, ammo and repairs."; takes[] = {"Support"}; entries[] = {"FobRadio", "Hab", "AmmoCrate", "RepairDepot"}; };
+};
 class Buildables
 {
     class Base { name = ""; desc = ""; category = ""; type = "object"; parts[] = {}; piece = ""; icon = ""; mirror = ""; below = ""; kin = ""; hidden = 0; up = ""; run = 0; fits = 0; link = 0; cost = 0; work = 20; fob = 1; limit = 0; align = 0; snap = 0; maxSlope = 25; onBuilt = ""; onRemoved = ""; };

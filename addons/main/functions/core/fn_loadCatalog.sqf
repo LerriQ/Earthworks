@@ -1,7 +1,7 @@
 /*
  * earthworks_fnc_loadCatalog
  * Reads CfgEarthworks once into hash maps: earthworks_defs (id -> definition) and
- * earthworks_cats (ordered [id, name, icon, description, [buildable ids]]).
+ * earthworks_cats (the segments of the build wheel, see below).
  */
 private _cfg = configFile >> "CfgEarthworks";
 earthworks_defs = createHashMap;
@@ -37,6 +37,35 @@ earthworks_cats = [];
         earthworks_cats pushBack [_cat, getText (_x >> "name"), getText (_x >> "icon"), getText (_x >> "desc"), _items];
     };
 } forEach ("true" configClasses (_cfg >> "Categories"));
+// The wheel has a layout of its own (class Wheel): earthworks_cats becomes [id, name, icon, description, [ids], [[name, [ids], [versions]], ...]],
+// earthworks_versions: id -> its entry, for what has more than one version
+private _plain = earthworks_cats; earthworks_cats = [];
+earthworks_versions = createHashMap;
+earthworks_wheelVer = createHashMap;        // first id of an entry -> the version the player used last
+private _layout = ("true" configClasses (_cfg >> "Wheel")) apply {
+    private _entries = [];
+    {
+        (if (_x isEqualType "") then { ["", [_x], [""]] } else { _x }) params ["_label", "_ids", "_names"];
+        private _there = []; { if (_x in earthworks_defs) then { _there pushBack _forEachIndex } } forEach _ids;
+        if (_there isNotEqualTo []) then { _entries pushBack [_label, _there apply { _ids#_x }, _there apply { _names#_x }] };
+    } forEach getArray (_x >> "entries");
+    [configName _x, getText (_x >> "name"), getText (_x >> "icon"), getText (_x >> "desc"), getArray (_x >> "takes"), _entries]
+};
+private _placed = []; { { _placed append (_x#1) } forEach (_x#5) } forEach _layout;
+private _taken = [];
+{
+    _x params ["_id", "_name", "_icon", "_desc", "_takes", "_entries"];
+    _taken append _takes;
+    { if ((_x#0) in _takes) then { { if !(_x in _placed) then { _entries pushBack ["", [_x], [""]] } } forEach (_x#4) } } forEach _plain;
+    private _ids = []; { _ids append (_x#1); if (count (_x#1) > 1) then { private _e = _x; { earthworks_versions set [_x, _e] } forEach (_e#1) } } forEach _entries;
+    if (_entries isNotEqualTo []) then { earthworks_cats pushBack [_id, _name, _icon, _desc, _ids, _entries] };
+} forEach _layout;
+// categories of other addons
+{
+    _x params ["_id", "_name", "_icon", "_desc", "_ids"];
+    _ids = _ids select { !(_x in _placed) };
+    if (!(_id in _taken) && {_ids isNotEqualTo []}) then { earthworks_cats pushBack [_id, _name, _icon, _desc, _ids, _ids apply { ["", [_x], [""]] }] };
+} forEach _plain;
 // plain sections that can take the place of each other: [metres from node to node, definition id, piece], shortest first
 earthworks_lengths = []; earthworks_tunnelLengths = [];
 {

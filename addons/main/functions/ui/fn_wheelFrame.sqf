@@ -6,7 +6,7 @@ if (_items isEqualTo []) exitWith {};
 getMousePosition params ["_mx", "_my"];
 private _dx = (_mx - _cx) / pixelW; private _dy = (_my - _cy) / pixelH;
 private _r = sqrt (_dx * _dx + _dy * _dy) / _size;
-private _wn = 3 max (12 min count _items);
+private _wn = 2 max (12 min count _items);
 private _hover = -1;
 if (_r > 0.215 && _r < 0.60) then {
     private _a = ((_dx atan2 -_dy) + 360 + 180 / _wn) mod 360;

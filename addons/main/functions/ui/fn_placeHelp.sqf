@@ -27,6 +27,11 @@ private _keys = if (earthworks_pl get "upgrade") then {
 } else {
     ["Scroll: turn", "Ctrl+Scroll: fine", "Shift+Scroll: height", ["F: level", "F: follow slope"] select (earthworks_pl get "level"), "LMB: place", "RMB: cancel"]
 } };
+private _same = earthworks_versions getOrDefault [_def get "id", []];
+if (_same isNotEqualTo []) then {
+    _same params ["", "_ids", "_names"];
+    _keys insert [(count _keys) - 2, [format ["R: %1", _names#(((_ids find (_def get "id")) + 1) mod count _ids)]]];
+};
 private _head = if (_reason == "") then {
     private _part = if (count (earthworks_pl get "plan") > 1) then { format [", %1 sections", earthworks_pl get "count"] } else { "" };
     format ["<t color='#7dff8a'>%1%2%3</t>", _def get "name", _part, ["", " (connected)"] select _snapped]

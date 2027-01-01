@@ -6,7 +6,7 @@ private _tasks = [
     ["earthworks_t1", "Dig a trench", "Press Ctrl+B, choose Trenches and then Trench, and left click to place it. Stand next to it and press Alt+B to dig."],
     ["earthworks_t2", "Extend the trench", "Press Ctrl+B, pick a trench piece and aim at a blue marker at the end of your trench so it snaps on. Scroll to change the direction. Left click to place it, then press Alt+B to dig it."],
     ["earthworks_t3", "Build a FOB radio", "Press Ctrl+B, choose Support and then FOB Radio, and left click to place it. Press Alt+B next to it to build it."],
-    ["earthworks_t4", "Build cover", "Stay within 300 m of the radio, press Ctrl+B and place an MG Nest (Emplacements) or a wall (Sandbags). Press Alt+B to build it."],
+    ["earthworks_t4", "Build cover", "Stay within 300 m of the radio, press Ctrl+B and place a Machine Gun (Emplacements) or a wall (Sandbags). Press Alt+B to build it."],
     ["earthworks_t5", "Let your squad build", "Press Ctrl+B and place one more blueprint. Then open the scroll menu and choose Order squad to build."],
     ["earthworks_t6", "Bring supplies", "Drive the supply truck to within 40 m of the FOB radio. Then open the scroll menu and choose Unload supplies."]
 ];
@@ -34,7 +34,7 @@ while { _current < count _tasks } do {
     if (earthworks_set_simple || {(missionNamespace getVariable ["earthworks_fobs", []]) findIf { !isNull _x } >= 0}) then { _done set [2, true] };
     if (_built findIf {
         private _id = _x getVariable ["earthworks_def", ""];
-        _id in ["NestHMG", "NestGMG"] || {((earthworks_defs get _id) get "category") == "Sandbags"}
+        _id in ["NestHMG", "NestGMG", "GunHMG"] || {((earthworks_defs get _id) get "category") in ["Sandbags", "Positions"]}
     } >= 0) then { _done set [3, true] };
     // the last two cannot be done when the feature is switched off in the addon options
     if (earthworks_aiBusy || {!earthworks_set_ai}) then { _done set [4, true] };
