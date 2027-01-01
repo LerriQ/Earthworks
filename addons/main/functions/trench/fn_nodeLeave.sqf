@@ -14,6 +14,6 @@ private _gone = [];
 } forEach (_root getVariable ["earthworks_links", []]);
 if (_gone isNotEqualTo []) then {
     ["earthworks_nodes", [], _gone] call earthworks_fnc_listSend;       // (before they are deleted: afterwards nobody knows which ones)
-    { { deleteVehicle _x } forEach ((_x getVariable ["earthworks_upCaps", [[], []]])#1); deleteVehicle _x } forEach _gone;
+    { _x setVariable ["earthworks_gone", true]; { deleteVehicle _x } forEach ((_x getVariable ["earthworks_upCaps", [[], []]])#1); deleteVehicle _x } forEach _gone;
     earthworks_nodes = earthworks_nodes select { !isNull _x && {!(_x in _gone)} };
 };

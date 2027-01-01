@@ -1,6 +1,7 @@
 /* earthworks_fnc_srvRemove  (server) - removes a site completely. Params: [root, refund?] */
 params ["_root", ["_refund", false]];
-if (isNull _root) exitWith {};
+if (isNull _root || {!isNil { _root getVariable "earthworks_gone" }}) exitWith {};
+_root setVariable ["earthworks_gone", true];       // see earthworks_fnc_pointGone
 private _def = earthworks_defs get (_root getVariable "earthworks_def");
 private _was = _root getVariable ["earthworks_built", false];
 if ((_def get "type") == "upgrade") then { _root setVariable ["earthworks_built_srv", false] };

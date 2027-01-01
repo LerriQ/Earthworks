@@ -62,6 +62,6 @@ _todo sort true;            // whole sections first, what hangs on them later
 } forEach _todo;
 // nodes of sections that could not be built
 private _gone = earthworks_nodes select { !isNull _x && {([_x, "earthworks_arms", []] call earthworks_fnc_nodeGet) findIf { !isNull _x } < 0} };
-{ deleteVehicle _x } forEach _gone;
+{ _x setVariable ["earthworks_gone", true]; deleteVehicle _x } forEach _gone;
 earthworks_nodes = earthworks_nodes select { !isNull _x && {!(_x in _gone)} };
 call earthworks_fnc_batchEnd;

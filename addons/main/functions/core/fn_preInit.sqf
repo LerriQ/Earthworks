@@ -96,6 +96,7 @@ call earthworks_fnc_grassInit;
 if (is3DEN) exitWith { call earthworks_fnc_edenInit };
 ["earthworks_stroke", { _this call earthworks_fnc_strokeFx }] call CBA_fnc_addEventHandler;
 ["earthworks_lift", { [{ _this call earthworks_fnc_liftUnits }, _this, 0.4] call CBA_fnc_waitAndExecute }] call CBA_fnc_addEventHandler;
+["earthworks_out", { _this call earthworks_fnc_liftThings }] call CBA_fnc_addEventHandler;
 ["earthworks_vehDamage", { (_this#0) allowDamage true }] call CBA_fnc_addEventHandler;        // see earthworks_fnc_preVehicles
 ["earthworks_notify", { _this call earthworks_fnc_notify }] call CBA_fnc_addEventHandler;
 ["earthworks_list", { _this call earthworks_fnc_listGet }] call CBA_fnc_addEventHandler;

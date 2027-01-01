@@ -19,6 +19,13 @@ if ((_piece get "corridor") isEqualTo []) then { _stage = [0, 1] select (_p >= 0
 if (_stage > 0 && {(_piece get "rooms") isNotEqualTo []}) then { _stage = 0.5 + 0.5 * _stage };
 if (_stage == _was) exitWith {};
 _root setVariable ["earthworks_stage", _stage];
+if (_stage < _was && {!is3DEN}) then {
+    private _things = [(_root getVariable "earthworks_pose")#0, (_root getVariable ["earthworks_radius", 4]) + 5] call earthworks_fnc_thingsIn;
+    // (when the ground has moved, and once more for who got it late)
+    if (_things isNotEqualTo []) then {
+        { [{ [{ !earthworks_coverBusy }, { ["earthworks_out", [_this], _this] call CBA_fnc_targetEvent }, _this] call CBA_fnc_waitUntilAndExecute }, _things, _x] call CBA_fnc_waitAndExecute } forEach [0.3, 2];
+    };
+};
 
 if (_stage > 0) then {
     if (!_open) then {

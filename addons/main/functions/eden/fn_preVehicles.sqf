@@ -95,7 +95,12 @@ if (_held isEqualTo []) exitWith {};
     [{
         params ["_held", "_calm"];
         [_calm] call CBA_fnc_removePerFrameHandler;
-        { _x params ["_v", "_was"]; if (!isNull _v && _was) then { ["earthworks_vehDamage", [_v], _v] call CBA_fnc_targetEvent } } forEach _held;
+        { _x params ["_v", "_was"]; if (!isNull _v && _was) then {
+            // Everybody has a switch of his own for it, and the one of the owner counts: with a player at the wheel the vehicle has moved to his
+            // machine in the meantime. Ours would count again as soon as he leaves the game.
+            ["earthworks_vehDamage", [_v]] call CBA_fnc_globalEvent;
+            if (!local _v) then { _v addEventHandler ["Local", { params ["_v", "_mine"]; if (_mine) then { _v allowDamage true; _v removeEventHandler [_thisEvent, _thisEventHandler] } }] };
+        } } forEach _held;
     }, [_this, _calm], 4] call CBA_fnc_waitAndExecute;
     // A vehicle at rest is not sent over the network again. Who was still loading in the first moment would see it where the editor had it,
     // half in the ground: a breath of movement sends it once more.

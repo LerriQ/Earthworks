@@ -12,6 +12,7 @@ if (isServer) then {
 // diag_tickTime starts again with every start of the game
 addMissionEventHandler ["Loaded", {
     earthworks_dummyScan = 0;
+    { missionNamespace setVariable [_x, 0] } forEach ["earthworks_nearT", "earthworks_plantNext", "earthworks_groundFresh", "earthworks_groundPause", "earthworks_heatNext"];
     { _x set [3, -1] } forEach earthworks_dummies;
     { deleteVehicle (_x#1) } forEach earthworks_shovels;     // the next stroke brings them back
     earthworks_shovels = [];

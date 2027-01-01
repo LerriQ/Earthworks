@@ -359,6 +359,11 @@ places for tripod weapons stay free.
 - 3.5.3: **nobody can build:** new choice for "Who can use the build wheel".
 - 3.5.4: **grass that stops bullets:** on Sahrani and Rahmadi (CUP Terrains) the grass beside trenches stopped bullets and hid the enemy from soldiers
   in the trench. It is made of other plants there now, and plants that stop bullets are never used on any map.
+- 3.5.5: **filling in a trench:** vehicles, crates, bodies and dropped weapons in it come up with the ground. Until now they stayed in the earth.
+- 3.5.5: **vehicles in pits (3.5.3):** a vehicle that was placed in a pit in the editor with a player at the wheel could not be damaged any more after
+  that player had left the game.
+- 3.5.5: **Zeus:** if the invisible centre of a section is deleted, the section goes cleanly. Until now its hole stayed for good.
+- 3.5.5: **savegames:** after loading one in a freshly started game, blueprints further away can be dug at once.
 
 ### New in version 3.4
 

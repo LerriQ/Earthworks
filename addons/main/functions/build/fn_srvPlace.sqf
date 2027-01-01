@@ -65,6 +65,7 @@ if (!_pre && {!earthworks_set_simple}) then {
 private _root = createVehicle ["earthworks_point", ASLToAGL _pos, [], 0, "CAN_COLLIDE"];
 _root setVectorDirAndUp [[0, 1, 0], [0, 0, 1]];
 _root setPosASL _pos;
+_root addEventHandler ["Deleted", { _this call earthworks_fnc_pointGone }];
 _radius = _radius max 2;
 if (_trench) then {
     private _piece = earthworks_pieces get (_def get "piece");
